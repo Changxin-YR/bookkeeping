@@ -34,7 +34,10 @@
 * 手动执行恢复冒烟演练（在隔离临时库 `bk_restore_verify` 恢复并校验核心表后自动销毁）：
   ```bash
   ./deploy/verify-restore.sh /var/backups/bookkeeping/bk_YYYY-MM-DD_HHMMSS.dump.gz
+  # 加密备份同样支持：./deploy/verify-restore.sh /var/backups/bookkeeping/bk_YYYY-MM-DD_HHMMSS.dump.gz.gpg
   ```
+* 备份默认以 `0600` 权限、`0700` 目录保存；在 `deploy/.env` 设置 `BACKUP_GPG_RECIPIENT=<公钥邮箱>` 后，
+  备份会额外用 GPG 公钥加密为 `.dump.gz.gpg`（需宿主机已安装 `gpg` 并导入接收者公钥）。
 
 ---
 
@@ -43,13 +46,22 @@
 ```bash
 cd frontend
 npm ci
+# Debug APK（允许 10.0.2.2 / 局域网 HTTP 调试；生产仍强制 HTTPS）
+npm run build:android:debug
+cd android
+./gradlew assembleDebug
+cd ..
+
+# Release APK（强制 HTTPS，需在 android/app/build.gradle 配置签名）
 npm run build
 npx cap sync android
 cd android
-# Debug APK（允许 10.0.2.2 与局域网 HTTP 调试）
-./gradlew assembleDebug
-# Release APK（强制 HTTPS，需在 android/app/build.gradle 配置签名）
 ./gradlew assembleRelease
 ```
 
-安装后在登录页展开“配置服务器地址”，填入你的 HTTPS 域名（如 `https://book.example.com`）即可云端同步。
+> Debug 构建脚本会设置 `VITE_ALLOW_CLEARTEXT_HTTP=true` 与 `CAPACITOR_CLEARTEXT=true`，
+> 同时让 WebView 使用 `http://localhost` scheme 并写入 cleartext 配置；Release/生产构建不设置这两个变量，
+> 仍只允许 HTTPS。若手动构建 debug，请自行设置这两个环境变量后再执行 `vite build` + `npx cap sync android`。
+> 后端 `CORS_ALLOW_ORIGINS` 需包含 `http://localhost`（默认值已包含），否则 Debug APK 跨域请求会被拒绝。
+
+安装后在登录页展开“配置服务器地址”，填入你的 HTTPS 域名（如 `https://book.example.com`）即可云端同步；Debug 联调可填 `http://10.0.2.2:8000` 或局域网地址。

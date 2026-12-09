@@ -38,11 +38,19 @@ docker exec bk-postgres psql -U "${POSTGRES_USER}" -d postgres -v ON_ERROR_STOP=
   -c "CREATE DATABASE ${VERIFY_DB};"
 
 echo "Restoring ${BACKUP_FILE} into ${VERIFY_DB}..."
-gunzip -c "${BACKUP_FILE}" | docker exec -i bk-postgres pg_restore \
-  --exit-on-error \
-  --no-owner \
-  -U "${POSTGRES_USER}" \
-  -d "${VERIFY_DB}"
+if [[ "${BACKUP_FILE}" == *.gpg ]]; then
+  gpg --batch --decrypt "${BACKUP_FILE}" | gunzip -c | docker exec -i bk-postgres pg_restore \
+    --exit-on-error \
+    --no-owner \
+    -U "${POSTGRES_USER}" \
+    -d "${VERIFY_DB}"
+else
+  gunzip -c "${BACKUP_FILE}" | docker exec -i bk-postgres pg_restore \
+    --exit-on-error \
+    --no-owner \
+    -U "${POSTGRES_USER}" \
+    -d "${VERIFY_DB}"
+fi
 
 echo "Verifying core tables readability..."
 docker exec bk-postgres psql -U "${POSTGRES_USER}" -d "${VERIFY_DB}" -v ON_ERROR_STOP=1 -c "

@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from collections import Counter
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal, InvalidOperation
@@ -16,6 +15,7 @@ from zipfile import BadZipFile, ZipFile
 from zoneinfo import ZoneInfo
 
 from app.errors import AppError
+from app.schemas.common import MAX_AMOUNT_CENTS
 
 
 UTC8 = ZoneInfo("Asia/Shanghai")
@@ -127,7 +127,14 @@ def parse_amount_cents(raw_value: Any, row_index: int) -> int:
     scaled = value * 100
     if scaled != scaled.to_integral_value():
         raise _amount_error(row_index, raw_value)
-    return int(scaled)
+    amount = int(scaled)
+    if amount > MAX_AMOUNT_CENTS:
+        raise AppError(
+            422,
+            "AMOUNT_TOO_LARGE",
+            detail={"row_index": row_index, "max_cents": MAX_AMOUNT_CENTS},
+        )
+    return amount
 
 
 def _localize(value: datetime) -> datetime:
@@ -378,6 +385,21 @@ def row_has_content(row: Iterable[Any]) -> bool:
     return any(clean_text(value) for value in row)
 
 
+MAX_EXTERNAL_ID_LENGTH = 160
+
+
+def fit_external_id(value: str) -> str:
+    """Keep event ids inside the DB column without losing uniqueness.
+
+    Historical imports stored shortened ids, but shortening is lossy: two ids
+    sharing the first 160 chars collide.  A digest of the full value keeps the
+    id deterministic across re-uploads and stable across row reordering.
+    """
+    if len(value) <= MAX_EXTERNAL_ID_LENGTH:
+        return value
+    return f"HASH:{hashlib.sha256(value.encode('utf-8')).hexdigest()}"
+
+
 def make_external_ids(
     *,
     source: str,
@@ -411,10 +433,16 @@ def make_external_ids(
                 )
             )
             external = f"HASH:{hashlib.sha256(payload.encode('utf-8')).hexdigest()}"
-        return external, parent_external, not bool(clean_tx_no)
+        fitted_external = fit_external_id(external)
+        return (
+            fitted_external,
+            fit_external_id(parent_external) if parent_external else None,
+            not bool(clean_tx_no) or fitted_external.startswith("HASH:"),
+        )
     if clean_tx_no:
         prefix = "TRANSFER" if tx_type == "TRANSFER" else "PAY"
-        return f"{prefix}:{clean_tx_no}", None, False
+        external = fit_external_id(f"{prefix}:{clean_tx_no}")
+        return external, None, external.startswith("HASH:")
     payload = "|".join(
         (
             source,
@@ -426,15 +454,57 @@ def make_external_ids(
             raw_pay_method,
         )
     )
-    return f"HASH:{hashlib.sha256(payload.encode('utf-8')).hexdigest()}", None, True
+    return fit_external_id(f"HASH:{hashlib.sha256(payload.encode('utf-8')).hexdigest()}"), None, True
 
 
 def mark_collisions(rows: list[ParsedRow]) -> None:
-    counts = Counter(row.external_tx_id for row in rows)
+    groups: dict[str, list[ParsedRow]] = {}
     for row in rows:
-        if counts[row.external_tx_id] > 1:
+        groups.setdefault(row.external_tx_id, []).append(row)
+    for group in groups.values():
+        if len(group) <= 1:
+            continue
+        # Two equal-amount refunds of the same order with a shared merchant
+        # order number are distinct events when their timestamps differ.
+        # Disambiguate them with the timestamp instead of making both
+        # unimportable.  Real duplicate rows (same instant) stay collisions.
+        if (
+            all(row.tx_type == "REFUND" for row in group)
+            and len({row.occurred_at for row in group}) == len(group)
+        ):
+            new_ids = [
+                fit_external_id(f"{row.external_tx_id}:{int(row.occurred_at.timestamp())}")
+                for row in group
+            ]
+            if len(set(new_ids)) == len(new_ids):
+                for row, new_id in zip(group, new_ids):
+                    row.external_tx_id = new_id
+                continue
+        for row in group:
             row.id_collision = True
             row.match_source = "UNCONFIRMED"
+
+
+def legacy_hash_row(
+    tx_type: str,
+    amount_cents: int,
+    account_id: int,
+    to_account_id: int | None,
+    category_id: int | None,
+    occurred_at: datetime,
+) -> str:
+    """Fingerprint used before R3-02 (kept so upgraded batches stay reversible)."""
+    payload = "|".join(
+        (
+            tx_type,
+            str(amount_cents),
+            str(account_id),
+            str(to_account_id or ""),
+            str(category_id or ""),
+            str(int(occurred_at.timestamp())),
+        )
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
 def hash_row(

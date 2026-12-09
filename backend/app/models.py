@@ -16,18 +16,22 @@ from sqlalchemy import (
     ForeignKeyConstraint,
     Index,
     Integer,
-    JSON,
+    MetaData,
     PrimaryKeyConstraint,
     SmallInteger,
     String,
     UniqueConstraint,
     text,
+    desc,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
 class Base(DeclarativeBase):
-    pass
+    metadata = MetaData(
+        naming_convention={"uq": "%(table_name)s_%(column_0_N_name)s_key"}
+    )
 
 
 class User(Base):
@@ -36,14 +40,29 @@ class User(Base):
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
     username: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
+    token_version: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+class AuthSession(Base):
+    __tablename__ = "auth_sessions"
+    __table_args__ = (
+        Index("idx_auth_sessions_user", "user_id"),
+        Index("idx_auth_sessions_expires", "expires_at"),
+    )
+
+    jti: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class Account(Base):
     __tablename__ = "accounts"
     __table_args__ = (
-        UniqueConstraint("user_id", "id", name="uq_accounts_user_id_id"),
-        UniqueConstraint("user_id", "name", name="uq_accounts_user_name"),
+        UniqueConstraint("user_id", "id"),
+        UniqueConstraint("user_id", "name"),
         Index("idx_accounts_user", "user_id"),
     )
 
@@ -64,9 +83,9 @@ class Category(Base):
         CheckConstraint("level IN (1, 2)", name="ck_categories_level"),
         CheckConstraint("flow_type IN ('EXPENSE', 'INCOME')", name="ck_categories_flow_type"),
         CheckConstraint("(level = 1 AND parent_id IS NULL) OR (level = 2 AND parent_id IS NOT NULL)", name="ck_categories_parent_level"),
-        UniqueConstraint("user_id", "id", name="uq_categories_user_id_id"),
-        UniqueConstraint("user_id", "id", "flow_type", "level", name="uq_categories_user_id_id_flow_level"),
-        UniqueConstraint("user_id", "flow_type", "parent_id", "name", name="uq_categories_user_flow_parent_name"),
+        UniqueConstraint("user_id", "id"),
+        UniqueConstraint("user_id", "id", "flow_type", "level"),
+        UniqueConstraint("user_id", "flow_type", "parent_id", "name"),
         ForeignKeyConstraint(
             ["user_id", "parent_id", "flow_type", "parent_level"],
             ["categories.user_id", "categories.id", "categories.flow_type", "categories.level"],
@@ -98,8 +117,8 @@ class ImportBatch(Base):
     __table_args__ = (
         CheckConstraint("source IN ('WECHAT', 'ALIPAY')", name="ck_import_batches_source"),
         CheckConstraint("status IN ('PREVIEW', 'COMMITTED', 'ROLLED_BACK')", name="ck_import_batches_status"),
-        UniqueConstraint("user_id", "id", name="uq_import_batches_user_id_id"),
-        Index("idx_import_batches_user", "user_id", "created_at"),
+        UniqueConstraint("user_id", "id"),
+        Index("idx_import_batches_user", "user_id", desc("created_at")),
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
@@ -131,8 +150,8 @@ class Transaction(Base):
             "(refund_of_transaction_id IS NULL AND refund_target_type IS NULL) OR (refund_of_transaction_id IS NOT NULL AND refund_target_type = 'EXPENSE' AND tx_type = 'REFUND' AND refund_of_transaction_id <> id)",
             name="ck_transactions_refund_target",
         ),
-        UniqueConstraint("user_id", "id", name="uq_transactions_user_id_id"),
-        UniqueConstraint("user_id", "id", "tx_type", name="uq_transactions_user_id_id_type"),
+        UniqueConstraint("user_id", "id"),
+        UniqueConstraint("user_id", "id", "tx_type"),
         ForeignKeyConstraint(
             ["user_id", "account_id"],
             ["accounts.user_id", "accounts.id"],
@@ -158,13 +177,19 @@ class Transaction(Base):
             name="fk_transactions_import_batch",
         ),
         ForeignKeyConstraint(
+            ["user_id", "import_batch_id", "import_staging_id"],
+            ["import_staging_rows.user_id", "import_staging_rows.batch_id", "import_staging_rows.id"],
+            ondelete="SET NULL (import_staging_id)",
+            name="fk_transactions_import_staging",
+        ),
+        ForeignKeyConstraint(
             ["user_id", "refund_of_transaction_id", "refund_target_type"],
             ["transactions.user_id", "transactions.id", "transactions.tx_type"],
             ondelete="SET NULL (refund_of_transaction_id, refund_target_type)",
             name="fk_transactions_refund_target",
         ),
         Index("uq_transactions_external", "user_id", "source", "external_tx_id", unique=True, postgresql_where=text("external_tx_id IS NOT NULL")),
-        Index("idx_transactions_user_time", "user_id", "occurred_at"),
+        Index("idx_transactions_user_time", "user_id", desc("occurred_at")),
         Index("idx_transactions_user_cat_time", "user_id", "category_id", "occurred_at"),
         Index("idx_transactions_user_parent_ext", "user_id", "source", "external_tx_id"),
         Index("idx_transactions_batch", "user_id", "import_batch_id", postgresql_where=text("import_batch_id IS NOT NULL")),
@@ -210,7 +235,7 @@ class ImportStagingRow(Base):
         ),
         CheckConstraint("suggested_refund_of_staging_id IS NULL OR (tx_type = 'REFUND' AND suggested_refund_of_staging_id <> id)", name="ck_staging_refund_staging_target"),
         CheckConstraint("NOT (suggested_refund_of_id IS NOT NULL AND suggested_refund_of_staging_id IS NOT NULL)", name="ck_staging_single_refund_target"),
-        UniqueConstraint("user_id", "batch_id", "id", name="uq_staging_user_batch_id"),
+        UniqueConstraint("user_id", "batch_id", "id"),
         ForeignKeyConstraint(
             ["user_id", "batch_id"],
             ["import_batches.user_id", "import_batches.id"],
@@ -220,19 +245,19 @@ class ImportStagingRow(Base):
         ForeignKeyConstraint(
             ["user_id", "suggested_account_id"],
             ["accounts.user_id", "accounts.id"],
-            ondelete="SET NULL",
+            ondelete="SET NULL (suggested_account_id)",
             name="fk_staging_account",
         ),
         ForeignKeyConstraint(
             ["user_id", "suggested_to_account_id"],
             ["accounts.user_id", "accounts.id"],
-            ondelete="SET NULL",
+            ondelete="SET NULL (suggested_to_account_id)",
             name="fk_staging_to_account",
         ),
         ForeignKeyConstraint(
             ["user_id", "suggested_category_id"],
             ["categories.user_id", "categories.id"],
-            ondelete="SET NULL",
+            ondelete="SET NULL (suggested_category_id)",
             name="fk_staging_category",
         ),
         ForeignKeyConstraint(
@@ -244,7 +269,7 @@ class ImportStagingRow(Base):
         ForeignKeyConstraint(
             ["user_id", "batch_id", "suggested_refund_of_staging_id"],
             ["import_staging_rows.user_id", "import_staging_rows.batch_id", "import_staging_rows.id"],
-            ondelete="SET NULL",
+            ondelete="SET NULL (suggested_refund_of_staging_id)",
             name="fk_staging_refund_staging",
         ),
         Index("idx_staging_batch", "user_id", "batch_id", "row_index"),
@@ -278,7 +303,7 @@ class MerchantRule(Base):
     __tablename__ = "merchant_rules"
     __table_args__ = (
         CheckConstraint("flow_type IN ('EXPENSE', 'INCOME')", name="ck_merchant_rules_flow_type"),
-        UniqueConstraint("user_id", "merchant_norm", "flow_type", name="uq_merchant_rules_key"),
+        UniqueConstraint("user_id", "merchant_norm", "flow_type"),
         ForeignKeyConstraint(
             ["user_id", "category_id", "flow_type", "category_level"],
             ["categories.user_id", "categories.id", "categories.flow_type", "categories.level"],
@@ -306,7 +331,7 @@ class KeywordRule(Base):
             ondelete="CASCADE",
             name="fk_keyword_rules_category",
         ),
-        Index("idx_keyword_rules_user", "user_id", "flow_type", "priority", "id"),
+        Index("idx_keyword_rules_user", "user_id", "flow_type", desc("priority"), "id"),
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
@@ -322,7 +347,7 @@ class PaymentAccountMapping(Base):
     __tablename__ = "payment_account_mappings"
     __table_args__ = (
         CheckConstraint("source IN ('WECHAT', 'ALIPAY')", name="ck_payment_mappings_source"),
-        UniqueConstraint("user_id", "source", "raw_pay_method", name="uq_payment_mapping_key"),
+        UniqueConstraint("user_id", "source", "raw_pay_method"),
         ForeignKeyConstraint(
             ["user_id", "account_id"],
             ["accounts.user_id", "accounts.id"],
@@ -344,7 +369,14 @@ class TransferAccountMapping(Base):
     __table_args__ = (
         CheckConstraint("source IN ('WECHAT', 'ALIPAY')", name="ck_transfer_mappings_source"),
         CheckConstraint("from_account_id <> to_account_id", name="ck_transfer_mappings_distinct_accounts"),
-        UniqueConstraint("user_id", "source", "tx_kind_norm", "raw_pay_method", "counterparty_norm", name="uq_transfer_mapping_key"),
+        UniqueConstraint(
+            "user_id",
+            "source",
+            "tx_kind_norm",
+            "raw_pay_method",
+            "counterparty_norm",
+            name="transfer_account_mappings_user_id_source_tx_kind_norm_raw_p_key",
+        ),
         ForeignKeyConstraint(
             ["user_id", "from_account_id"],
             ["accounts.user_id", "accounts.id"],
@@ -413,6 +445,6 @@ class IdempotencyKey(Base):
     idem_key: Mapped[str] = mapped_column(String(64), nullable=False)
     request_hash: Mapped[str] = mapped_column(CHAR(64), nullable=False)
     response_status: Mapped[int] = mapped_column(SmallInteger, nullable=False)
-    response_body: Mapped[Any] = mapped_column(JSON, nullable=False)
+    response_body: Mapped[Any] = mapped_column(JSONB, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=text("NOW() + INTERVAL '7 days'"))

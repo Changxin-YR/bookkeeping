@@ -8,7 +8,7 @@ from threading import Lock
 from time import monotonic
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 
@@ -26,7 +26,7 @@ from app.models import (
     User,
 )
 from app.parsers.alipay import parse_alipay
-from app.parsers.base import MAX_FILE_BYTES, ParsedRow, hash_row
+from app.parsers.base import MAX_FILE_BYTES, ParsedRow, fit_external_id, hash_row, legacy_hash_row
 from app.parsers.wechat import parse_wechat
 from app.schemas.imports import (
     ImportBatchListResponse,
@@ -44,6 +44,7 @@ from app.services.categorizer import categorize_rows, normalize_merchant
 UTC = timezone.utc
 PREVIEW_TTL = timedelta(hours=24)
 PARSE_TIMEOUT_SECONDS = 15.0
+MAX_ACTIVE_PREVIEW_BATCHES = 5
 _COMMIT_SCOPE = "imports:commit"
 _ROLLBACK_SCOPE = "imports:rollback"
 _COUNTER_LOCK = Lock()
@@ -119,8 +120,8 @@ def _row_to_staging(row: ParsedRow, batch_id: int, user_id: int) -> ImportStagin
         raw_tx_kind=row.raw_tx_kind[:64],
         raw_pay_method=row.raw_pay_method[:128],
         raw_platform_cat=row.raw_platform_cat[:64],
-        external_tx_id=row.external_tx_id[:160],
-        parent_external_tx_id=row.parent_external_tx_id[:160] if row.parent_external_tx_id else None,
+        external_tx_id=fit_external_id(row.external_tx_id),
+        parent_external_tx_id=fit_external_id(row.parent_external_tx_id) if row.parent_external_tx_id else None,
         is_hash_id=row.is_hash_id,
         id_collision=row.id_collision,
         suggested_account_id=row.suggested_account_id,
@@ -173,6 +174,19 @@ def preview_import(db: Session, current_user: User, source: str, filename: str, 
         raise _error("FILE_TOO_LARGE", {"max_bytes": MAX_FILE_BYTES}, 413, "账单文件超过 10 MB 限制")
     _acquire_preview_slot(current_user.id)
     try:
+        active_previews = db.scalar(
+            select(func.count(ImportBatch.id)).where(
+                ImportBatch.user_id == current_user.id,
+                ImportBatch.status == "PREVIEW",
+                ImportBatch.expires_at > _now(),
+            )
+        ) or 0
+        if active_previews >= MAX_ACTIVE_PREVIEW_BATCHES:
+            raise _error(
+                "TOO_MANY_PREVIEW_BATCHES",
+                {"max_active_previews": MAX_ACTIVE_PREVIEW_BATCHES},
+                429,
+            )
         deadline = monotonic() + PARSE_TIMEOUT_SECONDS
         parsed = parse_wechat(data, filename, deadline, PARSE_TIMEOUT_SECONDS) if source == "WECHAT" else parse_alipay(data, filename, deadline, PARSE_TIMEOUT_SECONDS)
         unmapped = categorize_rows(db, current_user.id, source, parsed.rows)
@@ -479,7 +493,15 @@ def _mutated_ids(db: Session, batch: ImportBatch, rows: list[Transaction]) -> li
             row.note,
             row.refund_of_transaction_id,
         )
-        if row.import_fingerprint != fingerprint:
+        legacy_fingerprint = legacy_hash_row(
+            row.tx_type,
+            row.amount_cents,
+            row.account_id,
+            row.to_account_id,
+            row.category_id,
+            row.occurred_at,
+        )
+        if row.import_fingerprint not in {fingerprint, legacy_fingerprint}:
             mutated.add(row.id)
     if len(rows) != batch.imported_rows:
         expected_staging_ids = set(db.scalars(select(ImportStagingRow.id).where(ImportStagingRow.user_id == batch.user_id, ImportStagingRow.batch_id == batch.id)).all())

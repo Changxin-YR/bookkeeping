@@ -62,7 +62,11 @@ function openEdit(acc: AccountOut): void {
 }
 
 async function handleSave(): Promise<void> {
-  if (!formName.value.trim() || submitting.value) return;
+  if (submitting.value) return;
+  if (!formName.value.trim()) {
+    modalError.value = "请输入账户名称";
+    return;
+  }
   modalError.value = "";
   submitting.value = true;
   try {
@@ -113,8 +117,8 @@ async function handleDelete(acc: AccountOut): Promise<void> {
   }
 }
 
-function handleLogout(): void {
-  auth.logout();
+async function handleLogout(): Promise<void> {
+  await auth.logout();
   void router.replace("/login");
 }
 

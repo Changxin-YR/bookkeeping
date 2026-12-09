@@ -177,7 +177,7 @@ async function handlePreviewUpload(): Promise<void> {
     const res = await apiRequest<ImportPreviewResponse>("/imports/preview", {
       method: "POST",
       body: form,
-      timeoutMs: 30000,
+      timeoutMs: 60000,
     });
     initPreviewState(res);
   } catch (err) {
@@ -237,7 +237,7 @@ async function handleCommit(): Promise<void> {
       method: "POST",
       body: payload,
       headers: { "Idempotency-Key": commitIdemKey.value },
-      timeoutMs: 30000,
+      timeoutMs: 120000,
     });
     successMessage.value = `批次 #${res.batch_id} 入库完成：新增 ${res.imported_rows} 条，跳过 ${res.skipped_rows} 条`;
     preview.value = null;
@@ -288,6 +288,7 @@ async function confirmRollback(): Promise<void> {
     const res = await apiRequest<ImportRollbackResponse>(`/imports/${rollbackTarget.value.batch_id}/rollback`, {
       method: "POST",
       headers: { "Idempotency-Key": generateIdempotencyKey() },
+      timeoutMs: 120000,
     });
     successMessage.value = `批次 #${res.batch_id} 已整批撤销，删除 ${res.deleted_rows} 条流水并精确回退账户余额`;
     rollbackTarget.value = null;

@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import Field, StrictBool, StrictInt, StrictStr
 
-from app.schemas.common import APIModel
+from app.schemas.common import APIModel, MAX_AMOUNT_CENTS
 
 
 AccountType = Literal["CASH", "DEBIT_CARD", "CREDIT_CARD", "WECHAT", "ALIPAY", "OTHER"]
@@ -13,7 +13,7 @@ AccountType = Literal["CASH", "DEBIT_CARD", "CREDIT_CARD", "WECHAT", "ALIPAY", "
 class AccountCreate(APIModel):
     name: StrictStr = Field(min_length=1, max_length=64)
     account_type: AccountType
-    initial_balance_cents: StrictInt = 0
+    initial_balance_cents: StrictInt = Field(default=0, ge=-MAX_AMOUNT_CENTS, le=MAX_AMOUNT_CENTS)
 
 
 class AccountUpdate(APIModel):

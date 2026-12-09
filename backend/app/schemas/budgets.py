@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pydantic import Field, StrictInt, StrictStr
 
-from app.schemas.common import APIModel
+from app.schemas.common import APIModel, MAX_AMOUNT_CENTS
 from app.schemas.stats import BudgetStatus
 
 
@@ -27,7 +27,7 @@ class BudgetResponse(APIModel):
 class BudgetUpsertRequest(APIModel):
     month: StrictStr
     category_l1_id: StrictInt | None = Field(..., gt=0)
-    amount_cents: StrictInt | None = Field(..., gt=0)
+    amount_cents: StrictInt | None = Field(..., gt=0, le=MAX_AMOUNT_CENTS)
 
 
 class BudgetCopyPreviousRequest(APIModel):

@@ -61,7 +61,14 @@ export const useAuthStore = defineStore("auth", () => {
     storage.set(STORAGE_KEYS.USER, JSON.stringify(res.user));
   }
 
-  function logout(): void {
+  async function logout(): Promise<void> {
+    try {
+      // Revoke the server session, but never keep the user waiting long when
+      // the network is down; local credentials are cleared either way.
+      await apiRequest<void>("/auth/logout", { method: "POST", timeoutMs: 4000 });
+    } catch {
+      // Local session must still be cleared when the server is unreachable.
+    }
     clearSession("");
   }
 

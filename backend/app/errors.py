@@ -15,6 +15,9 @@ ERROR_MESSAGES: dict[str, str] = {
     "RESOURCE_ARCHIVED": "不能引用已停用资源",
     "CATEGORY_FLOW_MISMATCH": "分类方向与请求不匹配",
     "IDEMPOTENCY_KEY_REUSED": "幂等键已用于不同请求",
+    "TOO_MANY_LOGIN_ATTEMPTS": "登录尝试过于频繁，请稍后再试",
+    "TOO_MANY_PREVIEW_BATCHES": "未处理的账单预览过多，请先放弃或提交已有预览",
+    "AMOUNT_TOO_LARGE": "金额超过系统允许上限",
     "VALIDATION_ERROR": "请求参数校验失败",
     "INTERNAL_ERROR": "服务器内部错误",
 }

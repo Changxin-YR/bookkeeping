@@ -73,6 +73,7 @@ async function fetchData(): Promise<void> {
   errorMessage.value = "";
   selectedIds.value = [];
   try {
+    if (page.value < 1) page.value = 1;
     const params = new URLSearchParams({
       month: month.value,
       page: String(page.value),
@@ -86,6 +87,11 @@ async function fetchData(): Promise<void> {
       apiRequest<TransactionListResponse>(`/transactions?${params.toString()}`),
       apiRequest<MonthlyStatsResponse>(`/stats/monthly?month=${month.value}`),
     ]);
+    const maxPage = Math.max(1, Math.ceil(txRes.total / pageSize));
+    if (page.value > maxPage) {
+      page.value = maxPage;
+      return await fetchData();
+    }
     items.value = txRes.items;
     total.value = txRes.total;
     scopeNetExpenseCents.value = txRes.scope_net_expense_cents;
@@ -128,6 +134,11 @@ function resetFilters(): void {
   filterTxType.value = "";
   filterAccountId.value = "";
   filterKeyword.value = "";
+  page.value = 1;
+  void fetchData();
+}
+
+function applyFilters(): void {
   page.value = 1;
   void fetchData();
 }
@@ -209,13 +220,13 @@ onMounted(async () => {
         type="text"
         placeholder="搜索商户或备注"
         class="h-9 px-3 rounded-lg border border-[var(--border-default)] text-sm flex-1 min-w-[140px]"
-        @keyup.enter="fetchData"
+        @keyup.enter="applyFilters"
       />
 
       <button
         type="button"
         class="h-9 px-4 rounded-lg bg-[var(--brand-primary)] text-white text-sm font-medium"
-        @click="fetchData"
+        @click="applyFilters"
       >
         筛选
       </button>

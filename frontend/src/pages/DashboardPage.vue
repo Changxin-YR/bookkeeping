@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import * as echarts from "echarts";
+import { BarChart, PieChart } from "echarts/charts";
+import { GridComponent, LegendComponent, TooltipComponent } from "echarts/components";
+import * as echarts from "echarts/core";
+import { CanvasRenderer } from "echarts/renderers";
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { ApiError, apiRequest } from "@/api/client";
 import type {
@@ -15,6 +18,8 @@ import { currentUtc8Month, formatUtc8Day, formatUtc8Time, shiftMonth } from "@/u
 
 const categoriesStore = useCategoriesStore();
 
+echarts.use([BarChart, PieChart, GridComponent, LegendComponent, TooltipComponent, CanvasRenderer]);
+
 const month = ref(currentUtc8Month());
 const trendMonths = ref<6 | 12>(6);
 const loading = ref(false);
@@ -26,6 +31,9 @@ const trend = ref<TrendResponse | null>(null);
 const selectedL1 = ref<CategoryMonthlyStat | null>(null);
 const drillRows = ref<TransactionOut[]>([]);
 const drillLoading = ref(false);
+const drillPage = ref(1);
+const drillPageSize = 50;
+const drillTotal = ref(0);
 const updatingTxId = ref<number | null>(null);
 
 const trendChartEl = ref<HTMLDivElement | null>(null);
@@ -118,6 +126,7 @@ async function fetchStats(): Promise<void> {
         await fetchDrillDown(updated.category_l1_id);
       } else {
         drillRows.value = [];
+        drillTotal.value = 0;
       }
     }
 
@@ -130,12 +139,21 @@ async function fetchStats(): Promise<void> {
   }
 }
 
-async function fetchDrillDown(categoryL1Id: number): Promise<void> {
+async function fetchDrillDown(categoryL1Id: number, page = drillPage.value): Promise<void> {
   drillLoading.value = true;
   try {
+    if (page < 1) page = 1;
     const res = await apiRequest<TransactionListResponse>(
-      `/transactions?month=${month.value}&category_l1_id=${categoryL1Id}&page=1&page_size=200`,
+      `/transactions?month=${month.value}&category_l1_id=${categoryL1Id}&page=${page}&page_size=${drillPageSize}`,
     );
+    const maxPage = Math.max(1, Math.ceil(res.total / drillPageSize));
+    if (page > maxPage) {
+      drillPage.value = maxPage;
+      await fetchDrillDown(categoryL1Id, maxPage);
+      return;
+    }
+    drillPage.value = page;
+    drillTotal.value = res.total;
     drillRows.value = res.items;
   } catch (err) {
     errorMessage.value = err instanceof ApiError ? err.message : "加载下钻明细失败";
@@ -146,6 +164,7 @@ async function fetchDrillDown(categoryL1Id: number): Promise<void> {
 
 async function selectCategory(cat: CategoryMonthlyStat): Promise<void> {
   selectedL1.value = cat;
+  drillPage.value = 1;
   await fetchDrillDown(cat.category_l1_id);
 }
 
@@ -333,6 +352,27 @@ onUnmounted(() => {
         <button type="button" class="text-xs text-[var(--text-secondary)] hover:underline" @click="selectedL1 = null">
           收起
         </button>
+      </div>
+
+      <div v-if="drillTotal > drillPageSize" class="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+        <button
+          type="button"
+          class="px-2 py-0.5 rounded bg-[var(--bg-subtle)] disabled:opacity-40"
+          :disabled="drillPage <= 1"
+          @click="drillPage -= 1; fetchDrillDown(selectedL1.category_l1_id)"
+        >
+          上一页
+        </button>
+        <span class="tabular-nums">{{ drillPage }} / {{ Math.ceil(drillTotal / drillPageSize) }}</span>
+        <button
+          type="button"
+          class="px-2 py-0.5 rounded bg-[var(--bg-subtle)] disabled:opacity-40"
+          :disabled="drillPage * drillPageSize >= drillTotal"
+          @click="drillPage += 1; fetchDrillDown(selectedL1.category_l1_id)"
+        >
+          下一页
+        </button>
+        <span>共 {{ drillTotal }} 条</span>
       </div>
 
       <div v-if="drillLoading" class="py-6 text-center text-sm text-[var(--text-secondary)]">加载明细中...</div>

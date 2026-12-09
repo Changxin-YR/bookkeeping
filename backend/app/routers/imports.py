@@ -5,10 +5,12 @@ from urllib.parse import unquote
 
 from fastapi import APIRouter, Depends, Header, Request, Response, status
 from sqlalchemy.orm import Session
+from starlette.concurrency import run_in_threadpool
 
 from app.db import get_db
 from app.errors import AppError
 from app.models import User
+from app.parsers.base import MAX_FILE_BYTES
 from app.routers.auth import get_current_user
 from app.schemas.imports import (
     ImportBatchListResponse,
@@ -75,6 +77,19 @@ async def _read_preview_upload(request: Request) -> tuple[str, str, bytes]:
     content_type = request.headers.get("content-type", "")
     if not content_type.lower().startswith("multipart/form-data"):
         raise AppError(422, "VALIDATION_ERROR", detail=[{"field": "file", "message": "必须使用 multipart/form-data 上传账单"}])
+    content_length = request.headers.get("content-length")
+    if content_length is not None:
+        try:
+            declared_length = int(content_length)
+        except ValueError:
+            declared_length = -1
+        if declared_length > MAX_FILE_BYTES + 2 * 1024 * 1024:
+            raise AppError(
+                413,
+                "FILE_TOO_LARGE",
+                message="账单文件超过 10 MB 限制",
+                detail={"max_bytes": MAX_FILE_BYTES},
+            )
     parts = _multipart_parts(await request.body(), content_type)
     source_part = parts.get("source")
     file_part = parts.get("file")
@@ -92,7 +107,7 @@ async def post_preview(
     current_user: User = Depends(get_current_user),
 ) -> ImportPreviewResponse:
     source, filename, content = await _read_preview_upload(request)
-    return preview_import(db, current_user, source, filename, content)
+    return await run_in_threadpool(preview_import, db, current_user, source, filename, content)
 
 
 @router.delete("/{batch_id}", status_code=status.HTTP_204_NO_CONTENT)

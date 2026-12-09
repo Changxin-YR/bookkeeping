@@ -1,19 +1,11 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from "vue-router";
-import AccountsPage from "@/pages/AccountsPage.vue";
-import BudgetsPage from "@/pages/BudgetsPage.vue";
-import CategoriesPage from "@/pages/CategoriesPage.vue";
-import DashboardPage from "@/pages/DashboardPage.vue";
-import ImportsPage from "@/pages/ImportsPage.vue";
-import LoginPage from "@/pages/LoginPage.vue";
-import RecordPage from "@/pages/RecordPage.vue";
-import TransactionsPage from "@/pages/TransactionsPage.vue";
 import { useAuthStore } from "@/stores/auth";
 
 export const routes: RouteRecordRaw[] = [
   {
     path: "/login",
     name: "login",
-    component: LoginPage,
+    component: () => import("@/pages/LoginPage.vue"),
     meta: { public: true, title: "登录" },
   },
   {
@@ -23,49 +15,49 @@ export const routes: RouteRecordRaw[] = [
   {
     path: "/dashboard",
     name: "dashboard",
-    component: DashboardPage,
+    component: () => import("@/pages/DashboardPage.vue"),
     meta: { title: "月度复盘" },
   },
   {
     path: "/transactions",
     name: "transactions",
-    component: TransactionsPage,
+    component: () => import("@/pages/TransactionsPage.vue"),
     meta: { title: "流水明细" },
   },
   {
     path: "/record",
     name: "record",
-    component: RecordPage,
+    component: () => import("@/pages/RecordPage.vue"),
     meta: { title: "记一笔", hideBottomNav: true, showBack: true },
   },
   {
     path: "/transactions/:id/edit",
     name: "transaction-edit",
-    component: RecordPage,
+    component: () => import("@/pages/RecordPage.vue"),
     meta: { title: "编辑流水", hideBottomNav: true, showBack: true },
   },
   {
     path: "/imports",
     name: "imports",
-    component: ImportsPage,
+    component: () => import("@/pages/ImportsPage.vue"),
     meta: { title: "账单导入" },
   },
   {
     path: "/budgets",
     name: "budgets",
-    component: BudgetsPage,
+    component: () => import("@/pages/BudgetsPage.vue"),
     meta: { title: "预算管理" },
   },
   {
     path: "/accounts",
     name: "accounts",
-    component: AccountsPage,
+    component: () => import("@/pages/AccountsPage.vue"),
     meta: { title: "账户与资产" },
   },
   {
     path: "/categories",
     name: "categories",
-    component: CategoriesPage,
+    component: () => import("@/pages/CategoriesPage.vue"),
     meta: { title: "分类管理" },
   },
   {

@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic import Field, StrictInt, StrictStr
 
-from app.schemas.common import APIModel
+from app.schemas.common import APIModel, MAX_AMOUNT_CENTS
 
 
 TransactionType = Literal["EXPENSE", "INCOME", "REFUND", "TRANSFER"]
@@ -13,7 +13,7 @@ TransactionType = Literal["EXPENSE", "INCOME", "REFUND", "TRANSFER"]
 
 class TransactionCreate(APIModel):
     tx_type: TransactionType
-    amount_cents: StrictInt = Field(gt=0)
+    amount_cents: StrictInt = Field(gt=0, le=MAX_AMOUNT_CENTS)
     account_id: StrictInt = Field(gt=0)
     to_account_id: StrictInt | None = Field(default=None, gt=0)
     category_id: StrictInt | None = Field(default=None, gt=0)
@@ -25,7 +25,7 @@ class TransactionCreate(APIModel):
 
 class TransactionUpdate(APIModel):
     tx_type: TransactionType | None = None
-    amount_cents: StrictInt | None = Field(default=None, gt=0)
+    amount_cents: StrictInt | None = Field(default=None, gt=0, le=MAX_AMOUNT_CENTS)
     account_id: StrictInt | None = Field(default=None, gt=0)
     to_account_id: StrictInt | None = Field(default=None, gt=0)
     category_id: StrictInt | None = Field(default=None, gt=0)

@@ -29,7 +29,7 @@ services:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-bookkeeping}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-bookkeeping}
       JWT_SECRET: ${JWT_SECRET:?JWT_SECRET (>=32 chars) is required}
       JWT_EXPIRE_DAYS: ${JWT_EXPIRE_DAYS:-30}
-      CORS_ALLOW_ORIGINS: ${CORS_ALLOW_ORIGINS:-https://localhost,capacitor://localhost}
+      CORS_ALLOW_ORIGINS: ${CORS_ALLOW_ORIGINS:-https://localhost,http://localhost,capacitor://localhost}
       TZ: Asia/Shanghai
     expose:
       - "8000"

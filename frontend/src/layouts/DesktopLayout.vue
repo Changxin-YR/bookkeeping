@@ -15,8 +15,8 @@ const navItems = [
   { to: "/categories", label: "分类管理" },
 ];
 
-function handleLogout(): void {
-  auth.logout();
+async function handleLogout(): Promise<void> {
+  await auth.logout();
   router.replace("/login");
 }
 </script>

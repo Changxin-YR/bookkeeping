@@ -29,7 +29,11 @@ async function refresh(): Promise<void> {
 }
 
 async function createL1(): Promise<void> {
-  if (!newL1Name.value.trim() || submitting.value) return;
+  if (submitting.value) return;
+  if (!newL1Name.value.trim()) {
+    errorMessage.value = "请输入一级分类名称";
+    return;
+  }
   submitting.value = true;
   errorMessage.value = "";
   try {
@@ -47,7 +51,11 @@ async function createL1(): Promise<void> {
 }
 
 async function createL2(parentId: number): Promise<void> {
-  if (!newChildName.value.trim() || submitting.value) return;
+  if (submitting.value) return;
+  if (!newChildName.value.trim()) {
+    errorMessage.value = "请输入二级分类名称";
+    return;
+  }
   submitting.value = true;
   errorMessage.value = "";
   try {
@@ -66,7 +74,11 @@ async function createL2(parentId: number): Promise<void> {
 }
 
 async function saveRename(id: number): Promise<void> {
-  if (!renameInput.value.trim() || submitting.value) return;
+  if (submitting.value) return;
+  if (!renameInput.value.trim()) {
+    errorMessage.value = "请输入分类名称";
+    return;
+  }
   submitting.value = true;
   errorMessage.value = "";
   try {
@@ -97,6 +109,7 @@ async function toggleArchive(cat: CategoryOut): Promise<void> {
 }
 
 async function deleteCat(cat: CategoryOut): Promise<void> {
+  if (!window.confirm(`确认删除分类「${cat.name}」？`)) return;
   errorMessage.value = "";
   try {
     await apiRequest<void>(`/categories/${cat.id}`, { method: "DELETE" });

@@ -9,7 +9,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.db import get_session
-from app.models import Category, ImportBatch, IdempotencyKey, KeywordRule, User
+from app.models import AuthSession, Category, ImportBatch, IdempotencyKey, KeywordRule, User
 from app.routers.auth import hash_password
 
 DEFAULT_CATEGORIES = {
@@ -151,12 +151,16 @@ def cleanup_expired() -> int:
     now = _now()
     with get_session() as db:
         idempotency_count = db.execute(delete(IdempotencyKey).where(IdempotencyKey.expires_at < now)).rowcount or 0
+        session_count = db.execute(delete(AuthSession).where(AuthSession.expires_at < now)).rowcount or 0
         batch_count = db.execute(delete(ImportBatch).where(
             ImportBatch.status == "PREVIEW",
             ImportBatch.expires_at < now,
         )).rowcount or 0
         db.commit()
-    print(f"deleted idempotency_keys={idempotency_count} preview_batches={batch_count}")
+    print(
+        f"deleted idempotency_keys={idempotency_count} "
+        f"auth_sessions={session_count} preview_batches={batch_count}"
+    )
     return 0
 
 
