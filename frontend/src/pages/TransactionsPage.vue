@@ -17,6 +17,8 @@ const filterTxType = ref<TxType | "">("");
 const filterAccountId = ref<number | "">("");
 const filterKeyword = ref("");
 
+const page = ref(1);
+const pageSize = 50;
 const loading = ref(false);
 const errorMessage = ref("");
 const items = ref<TransactionOut[]>([]);
@@ -71,7 +73,11 @@ async function fetchData(): Promise<void> {
   errorMessage.value = "";
   selectedIds.value = [];
   try {
-    const params = new URLSearchParams({ month: month.value, page: "1", page_size: "100" });
+    const params = new URLSearchParams({
+      month: month.value,
+      page: String(page.value),
+      page_size: String(pageSize),
+    });
     if (filterTxType.value) params.set("tx_type", filterTxType.value);
     if (filterAccountId.value !== "") params.set("account_id", String(filterAccountId.value));
     if (filterKeyword.value.trim()) params.set("keyword", filterKeyword.value.trim());
@@ -122,10 +128,12 @@ function resetFilters(): void {
   filterTxType.value = "";
   filterAccountId.value = "";
   filterKeyword.value = "";
+  page.value = 1;
   void fetchData();
 }
 
 watch(month, () => {
+  page.value = 1;
   void fetchData();
 });
 
@@ -281,8 +289,29 @@ onMounted(async () => {
     </div>
 
     <template v-else>
-      <div class="text-xs text-[var(--text-secondary)] px-1 flex items-center justify-between">
-        <span>共 {{ total }} 笔</span>
+      <div class="text-xs text-[var(--text-secondary)] px-1 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span>共 {{ total }} 笔</span>
+          <template v-if="total > pageSize">
+            <button
+              type="button"
+              :disabled="page <= 1"
+              class="px-2 py-0.5 rounded bg-[var(--bg-subtle)] disabled:opacity-40"
+              @click="page -= 1; fetchData()"
+            >
+              上一页
+            </button>
+            <span class="tabular-nums">{{ page }} / {{ Math.ceil(total / pageSize) }}</span>
+            <button
+              type="button"
+              :disabled="page * pageSize >= total"
+              class="px-2 py-0.5 rounded bg-[var(--bg-subtle)] disabled:opacity-40"
+              @click="page += 1; fetchData()"
+            >
+              下一页
+            </button>
+          </template>
+        </div>
         <span class="tabular-nums">
           筛选范围净支出 {{ formatYuan(scopeNetExpenseCents) }} · 收入 {{ formatYuan(scopeIncomeCents) }}
         </span>

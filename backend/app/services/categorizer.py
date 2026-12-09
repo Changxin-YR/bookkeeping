@@ -8,6 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models import (
+    Account,
     Category,
     KeywordRule,
     MerchantRule,
@@ -164,6 +165,14 @@ def categorize_rows(
     keyword_rules = list(
         db.scalars(select(KeywordRule).where(KeywordRule.user_id == user_id)).all()
     )
+    active_account_ids = set(
+        db.scalars(
+            select(Account.id).where(
+                Account.user_id == user_id,
+                Account.is_archived.is_(False),
+            )
+        ).all()
+    )
     payment_mappings = {
         normalize_mapping_text(mapping.raw_pay_method): mapping.account_id
         for mapping in db.scalars(
@@ -172,6 +181,7 @@ def categorize_rows(
                 PaymentAccountMapping.source == source,
             )
         ).all()
+        if mapping.account_id in active_account_ids
     }
     transfer_mappings = {
         (
@@ -185,6 +195,7 @@ def categorize_rows(
                 TransferAccountMapping.source == source,
             )
         ).all()
+        if mapping.from_account_id in active_account_ids and mapping.to_account_id in active_account_ids
     }
 
     parent_external_ids = {
@@ -254,8 +265,12 @@ def categorize_rows(
         if existing is not None:
             row.suggested_refund_of_id = existing.id
             row.suggested_refund_target_type = "EXPENSE"
-            row.suggested_category_id = existing.category_id
-            row.match_source = "REFUND_TRACE"
+            if existing.category_id in category_by_id:
+                row.suggested_category_id = existing.category_id
+                row.match_source = "REFUND_TRACE"
+            else:
+                row.suggested_category_id = None
+                row.match_source = "UNCONFIRMED"
             continue
         same_batch = same_batch_parents.get(row.parent_external_tx_id or "")
         if same_batch is not None:

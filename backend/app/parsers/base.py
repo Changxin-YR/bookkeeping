@@ -444,6 +444,9 @@ def hash_row(
     to_account_id: int | None,
     category_id: int | None,
     occurred_at: datetime,
+    merchant: str = "",
+    note: str = "",
+    refund_of_transaction_id: int | None = None,
 ) -> str:
     payload = "|".join(
         (
@@ -453,6 +456,9 @@ def hash_row(
             str(to_account_id or ""),
             str(category_id or ""),
             str(int(occurred_at.timestamp())),
+            merchant,
+            note,
+            str(refund_of_transaction_id or ""),
         )
     )
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()

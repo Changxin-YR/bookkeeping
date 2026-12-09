@@ -68,6 +68,10 @@ export const routes: RouteRecordRaw[] = [
     component: CategoriesPage,
     meta: { title: "分类管理" },
   },
+  {
+    path: "/:pathMatch(.*)*",
+    redirect: () => (window.innerWidth < 768 ? "/transactions" : "/dashboard"),
+  },
 ];
 
 export function createAppRouter() {

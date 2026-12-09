@@ -114,13 +114,13 @@ def _row_to_staging(row: ParsedRow, batch_id: int, user_id: int) -> ImportStagin
         tx_type=row.tx_type,
         amount_cents=row.amount_cents,
         occurred_at=row.occurred_at,
-        merchant=row.merchant,
-        item_desc=row.item_desc,
-        raw_tx_kind=row.raw_tx_kind,
-        raw_pay_method=row.raw_pay_method,
-        raw_platform_cat=row.raw_platform_cat,
-        external_tx_id=row.external_tx_id,
-        parent_external_tx_id=row.parent_external_tx_id,
+        merchant=row.merchant[:128],
+        item_desc=row.item_desc[:255],
+        raw_tx_kind=row.raw_tx_kind[:64],
+        raw_pay_method=row.raw_pay_method[:128],
+        raw_platform_cat=row.raw_platform_cat[:64],
+        external_tx_id=row.external_tx_id[:160],
+        parent_external_tx_id=row.parent_external_tx_id[:160] if row.parent_external_tx_id else None,
         is_hash_id=row.is_hash_id,
         id_collision=row.id_collision,
         suggested_account_id=row.suggested_account_id,
@@ -303,8 +303,17 @@ def _upsert_transfer_rule(db: Session, user_id: int, source: str, staging: Impor
 def _insert_transactions(db: Session, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     if not rows:
         return []
-    statement = pg_insert(Transaction).values(rows).on_conflict_do_nothing().returning(Transaction.id, Transaction.import_staging_id, Transaction.external_tx_id)
-    return [dict(row) for row in db.execute(statement).mappings().all()]
+    inserted: list[dict[str, Any]] = []
+    chunk_size = 1000
+    for offset in range(0, len(rows), chunk_size):
+        chunk = rows[offset : offset + chunk_size]
+        statement = pg_insert(Transaction).values(chunk).on_conflict_do_nothing().returning(
+            Transaction.id,
+            Transaction.import_staging_id,
+            Transaction.external_tx_id,
+        )
+        inserted.extend(dict(row) for row in db.execute(statement).mappings().all())
+    return inserted
 
 
 def _build_values(staging: ImportStagingRow, source: str, account_id: int, to_account_id: int | None, category_id: int | None, note: str, refund_of_transaction_id: int | None) -> dict[str, Any]:
@@ -325,7 +334,17 @@ def _build_values(staging: ImportStagingRow, source: str, account_id: int, to_ac
         "refund_target_type": "EXPENSE" if refund_of_transaction_id is not None else None,
         "import_batch_id": staging.batch_id,
         "import_staging_id": staging.id,
-        "import_fingerprint": hash_row(staging.tx_type, staging.amount_cents, account_id, to_account_id, category_id, staging.occurred_at),
+        "import_fingerprint": hash_row(
+            staging.tx_type,
+            staging.amount_cents,
+            account_id,
+            to_account_id,
+            category_id,
+            staging.occurred_at,
+            staging.merchant,
+            note,
+            refund_of_transaction_id,
+        ),
     }
 
 
@@ -449,7 +468,17 @@ def _mutated_ids(db: Session, batch: ImportBatch, rows: list[Transaction]) -> li
     for row in rows:
         if row.import_staging_id is not None:
             current_staging_ids.add(row.import_staging_id)
-        fingerprint = hash_row(row.tx_type, row.amount_cents, row.account_id, row.to_account_id, row.category_id, row.occurred_at)
+        fingerprint = hash_row(
+            row.tx_type,
+            row.amount_cents,
+            row.account_id,
+            row.to_account_id,
+            row.category_id,
+            row.occurred_at,
+            row.merchant,
+            row.note,
+            row.refund_of_transaction_id,
+        )
         if row.import_fingerprint != fingerprint:
             mutated.add(row.id)
     if len(rows) != batch.imported_rows:

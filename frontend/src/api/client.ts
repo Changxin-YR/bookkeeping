@@ -26,7 +26,10 @@ export function normalizeServerUrl(url: string): string {
   return url.trim().replace(/\/+$/, "");
 }
 
-export function validateServerUrl(url: string, allowCleartextDev = import.meta.env.DEV): string | null {
+export function validateServerUrl(
+  url: string,
+  allowCleartextDev = import.meta.env.DEV || import.meta.env.VITE_ALLOW_CLEARTEXT_HTTP === "true",
+): string | null {
   const normalized = normalizeServerUrl(url);
   if (!normalized) {
     return null; // Empty means same-origin web deployment

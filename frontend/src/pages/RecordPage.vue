@@ -154,7 +154,11 @@ async function handleSubmit(): Promise<void> {
       });
       idempotency.reset();
     }
-    await accountsStore.fetchAccounts(false);
+    try {
+      await accountsStore.fetchAccounts(false);
+    } catch {
+      // Non-blocking refresh: transaction is already saved
+    }
     successMessage.value = isEdit.value ? "已保存修改" : "记账成功";
     await router.replace("/transactions");
   } catch (err) {
@@ -207,7 +211,10 @@ async function loadInitialData(): Promise<void> {
       }
       archivedAccountFallbacks.value = fallbacks;
 
-      if (target.category_id && target.category_name && target.category_is_archived) {
+      const isCategoryAvailable = availableCategories.value.some((l1) =>
+        l1.children.some((c) => c.id === target.category_id),
+      );
+      if (target.category_id && target.category_name && (target.category_is_archived || !isCategoryAvailable)) {
         archivedCategoryFallback.value = {
           id: target.category_id,
           name: target.category_name,

@@ -20,6 +20,7 @@ const formType = ref<AccountType>("CASH");
 const formInitialBalance = ref("0.00");
 const submitting = ref(false);
 const errorMessage = ref("");
+const modalError = ref("");
 
 const accountTypes: Array<{ value: AccountType; label: string }> = [
   { value: "CASH", label: "现金" },
@@ -48,6 +49,7 @@ function openCreate(): void {
   formName.value = "";
   formType.value = "DEBIT_CARD";
   formInitialBalance.value = "0.00";
+  modalError.value = "";
   showCreateModal.value = true;
 }
 
@@ -55,12 +57,13 @@ function openEdit(acc: AccountOut): void {
   editingAccount.value = acc;
   formName.value = acc.name;
   formType.value = acc.account_type;
+  modalError.value = "";
   showCreateModal.value = true;
 }
 
 async function handleSave(): Promise<void> {
   if (!formName.value.trim() || submitting.value) return;
-  errorMessage.value = "";
+  modalError.value = "";
   submitting.value = true;
   try {
     if (editingAccount.value) {
@@ -71,7 +74,7 @@ async function handleSave(): Promise<void> {
     } else {
       const initialCents = parseSignedYuanToCents(formInitialBalance.value);
       if (initialCents === null) {
-        errorMessage.value = "期初余额格式无效（最多两位小数）";
+        modalError.value = "期初余额格式无效（最多两位小数）";
         return;
       }
       await accountsStore.createAccount({
@@ -83,7 +86,7 @@ async function handleSave(): Promise<void> {
     showCreateModal.value = false;
     await refresh();
   } catch (err) {
-    errorMessage.value = err instanceof ApiError ? err.message : "保存账户失败";
+    modalError.value = err instanceof ApiError ? err.message : "保存账户失败";
   } finally {
     submitting.value = false;
   }
@@ -100,6 +103,7 @@ async function toggleArchive(acc: AccountOut): Promise<void> {
 }
 
 async function handleDelete(acc: AccountOut): Promise<void> {
+  if (!window.confirm(`确认删除账户「${acc.name}」？`)) return;
   errorMessage.value = "";
   try {
     await accountsStore.deleteAccount(acc.id);
@@ -234,6 +238,13 @@ onMounted(() => {
         <h2 class="text-base font-semibold">
           {{ editingAccount ? "编辑账户" : "新增账户" }}
         </h2>
+        <div
+          v-if="modalError"
+          role="alert"
+          class="px-3 py-2 rounded-lg bg-[var(--semantic-expense-bg)] text-[var(--semantic-expense)] text-xs"
+        >
+          {{ modalError }}
+        </div>
         <div class="space-y-3">
           <div>
             <label class="block text-xs text-[var(--text-secondary)] mb-1">账户名称</label>

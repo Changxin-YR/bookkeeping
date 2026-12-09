@@ -295,7 +295,7 @@ onUnmounted(() => {
         <div v-if="positiveCategories.length === 0 && !loading" class="h-64 flex items-center justify-center text-sm text-[var(--text-secondary)]">
           本月暂无正净支出分类数据
         </div>
-        <div v-else ref="pieChartEl" class="w-full h-64" />
+        <div v-show="positiveCategories.length > 0" ref="pieChartEl" class="w-full h-64" />
 
         <div v-if="monthly && monthly.categories.length > 0" class="mt-3 pt-3 border-t border-[var(--border-default)] space-y-1.5">
           <button

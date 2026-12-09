@@ -31,8 +31,9 @@ async function handleSubmit(): Promise<void> {
   submitting.value = true;
   try {
     await auth.login(username.value, password.value);
-    const redirect = typeof route.query.redirect === "string" && route.query.redirect.startsWith("/")
-      ? route.query.redirect
+    const rawRedirect = typeof route.query.redirect === "string" ? route.query.redirect : "";
+    const redirect = rawRedirect.startsWith("/") && !rawRedirect.startsWith("//")
+      ? rawRedirect
       : window.innerWidth < 768
         ? "/transactions"
         : "/dashboard";
