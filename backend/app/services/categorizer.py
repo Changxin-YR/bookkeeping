@@ -31,11 +31,18 @@ def _flow_type(row: ParsedRow) -> str:
 
 
 def _load_categories(db: Session, user_id: int) -> tuple[dict[tuple[str, str], int], dict[int, Category]]:
+    from sqlalchemy.orm import aliased
+
+    parent = aliased(Category)
     categories = list(
         db.scalars(
-            select(Category).where(
+            select(Category)
+            .join(parent, (parent.user_id == user_id) & (parent.id == Category.parent_id))
+            .where(
                 Category.user_id == user_id,
                 Category.level == 2,
+                Category.is_archived.is_(False),
+                parent.is_archived.is_(False),
             )
         ).all()
     )

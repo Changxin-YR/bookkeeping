@@ -177,8 +177,12 @@ watch([month, trendMonths], () => {
 
 onMounted(async () => {
   window.addEventListener("resize", handleResize);
-  await categoriesStore.fetchCategories(false);
-  await fetchStats();
+  try {
+    await categoriesStore.fetchCategories(false);
+    await fetchStats();
+  } catch (err) {
+    errorMessage.value = err instanceof ApiError ? err.message : "加载基础数据失败";
+  }
 });
 
 onUnmounted(() => {

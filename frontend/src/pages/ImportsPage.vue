@@ -310,11 +310,15 @@ async function confirmRollback(): Promise<void> {
 }
 
 onMounted(async () => {
-  await Promise.all([
-    accountsStore.fetchAccounts(false),
-    categoriesStore.fetchCategories(false),
-    fetchBatches(),
-  ]);
+  try {
+    await Promise.all([
+      accountsStore.fetchAccounts(false),
+      categoriesStore.fetchCategories(false),
+      fetchBatches(),
+    ]);
+  } catch (err) {
+    errorMessage.value = err instanceof ApiError ? err.message : "加载基础数据失败";
+  }
 });
 </script>
 

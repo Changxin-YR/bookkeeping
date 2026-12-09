@@ -417,6 +417,18 @@ def create_transaction(
     return 201, body
 
 
+def get_transaction(db: Session, current_user: User, transaction_id: int) -> dict[str, Any]:
+    row = db.execute(
+        _transaction_detail_statement(current_user.id).where(
+            Transaction.user_id == current_user.id,
+            Transaction.id == transaction_id,
+        )
+    ).one_or_none()
+    if row is None:
+        raise not_found("transaction", transaction_id)
+    return _transaction_response(row)
+
+
 def update_transaction(
     db: Session,
     current_user: User,

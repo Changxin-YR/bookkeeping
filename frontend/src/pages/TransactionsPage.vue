@@ -130,8 +130,12 @@ watch(month, () => {
 });
 
 onMounted(async () => {
-  await Promise.all([accountsStore.fetchAccounts(false), categoriesStore.fetchCategories(false)]);
-  await fetchData();
+  try {
+    await Promise.all([accountsStore.fetchAccounts(false), categoriesStore.fetchCategories(false)]);
+    await fetchData();
+  } catch (err) {
+    errorMessage.value = err instanceof ApiError ? err.message : "加载基础数据失败";
+  }
 });
 </script>
 

@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { ApiError, apiRequest } from "@/api/client";
-import type { TransactionListResponse, TransactionOut, TransactionPayload, TxType } from "@/api/types";
+import type { TransactionOut, TransactionPayload, TxType } from "@/api/types";
 import CategoryPicker from "@/components/CategoryPicker.vue";
 import { useAccountsStore } from "@/stores/accounts";
 import { useCategoriesStore } from "@/stores/categories";
@@ -188,12 +188,7 @@ async function loadInitialData(): Promise<void> {
     await Promise.all([accountsStore.fetchAccounts(false), categoriesStore.fetchCategories(false)]);
 
     if (isEdit.value && editId.value !== null) {
-      const list = await apiRequest<TransactionListResponse>("/transactions?page=1&page_size=200");
-      const target = list.items.find((t) => t.id === editId.value);
-      if (!target) {
-        errorMessage.value = "未找到该笔流水";
-        return;
-      }
+      const target = await apiRequest<TransactionOut>(`/transactions/${editId.value}`);
       txType.value = target.tx_type;
       amountText.value = centsToYuanInput(target.amount_cents);
       accountId.value = target.account_id;

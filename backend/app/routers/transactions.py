@@ -21,6 +21,7 @@ from app.services.ledger import (
     batch_update_category,
     create_transaction,
     delete_transaction,
+    get_transaction,
     list_transactions,
     update_transaction,
 )
@@ -66,6 +67,15 @@ def post_transaction(
 ) -> JSONResponse:
     response_status, body = create_transaction(db, current_user, data, idempotency_key)
     return JSONResponse(status_code=response_status, content=body)
+
+
+@router.get("/{transaction_id}", response_model=TransactionOut)
+def get_single_transaction(
+    transaction_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> TransactionOut:
+    return TransactionOut.model_validate(get_transaction(db, current_user, transaction_id))
 
 
 @router.put("/{transaction_id}", response_model=TransactionOut)
