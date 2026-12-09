@@ -1,0 +1,8 @@
+source,row_index,expected_tx_type,expected_category,expected_manual_note
+WECHAT,3,EXPENSE,药品,商户消费
+WECHAT,4,REFUND,药品,高置信度退款回溯
+WECHAT,5,TRANSFER,,零钱通转入
+WECHAT,7,EXPENSE,,个人扫码无商品说明置顶待确认
+ALIPAY,5,EXPENSE,日用百货,交易分类映射
+ALIPAY,6,REFUND,日用百货,退款成功
+ALIPAY,7,TRANSFER,,余额宝内部划转

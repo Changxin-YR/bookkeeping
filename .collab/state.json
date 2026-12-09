@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "project": "bookkeeping-v1",
+  "created": "2026-12-08T13:56:20+08:00",
+  "design": {
+    "current_version": "v4",
+    "status": "APPROVED",
+    "hash": "4e18f85aebcbf6ead8f15532fa7b2a61306de72e7730ce0d769361ba752e222f",
+    "history": [
+      {
+        "status": "SUPERSEDED",
+        "version": "v1",
+        "at": "2026-12-08T14:21:35+08:00",
+        "hash": "d2b6bc704b3739e7daf2451919f048dc9a65b7099c4e55e2daeb6a2e18c2226e",
+        "superseded_at": "2026-12-08T15:42:54+08:00"
+      },
+      {
+        "status": "SUPERSEDED",
+        "version": "v2",
+        "at": "2026-12-08T15:46:06+08:00",
+        "note": "address CODEX_REVIEW-v1 (21 CR items)",
+        "hash": "027eb4a7f944919f567b3686f7dfb2a331d96e669478e5a62c2921b715724061",
+        "superseded_at": "2026-12-08T17:47:51+08:00"
+      },
+      {
+        "version": "v3",
+        "note": "close CR-006, CR-013, CR-021 and CR-022..CR-025 from CODEX_REVIEW-v2",
+        "at": "2026-12-08T17:48:56+08:00",
+        "status": "SUPERSEDED",
+        "hash": "b859d5c4b6f47af270a04bc8adfaf23a2a514bea5620f793598d322d7c514e8c",
+        "superseded_at": "2026-12-08T19:59:19+08:00"
+      },
+      {
+        "version": "v4",
+        "note": "resolve FB-T001-01: PG16-compatible refund_target_type column + ON DELETE SET NULL(id, type)",
+        "at": "2026-12-08T19:59:48+08:00",
+        "status": "APPROVED",
+        "hash": "4e18f85aebcbf6ead8f15532fa7b2a61306de72e7730ce0d769361ba752e222f"
+      }
+    ]
+  },
+  "tasks": {
+    "T001": {
+      "title": "Backend foundation, PG16 DDL migrations, auth, accounts and categories",
+      "status": "DONE",
+      "design_version": "v3",
+      "session_id": "",
+      "baseline_tree": "",
+      "runs": [],
+      "accepted_at": "2026-12-08T21:50:04+08:00"
+    },
+    "T002": {
+      "title": "Ledger CRUD, transaction locking, idempotency, unified stats and budgets",
+      "status": "DONE",
+      "design_version": "v4",
+      "session_id": "",
+      "baseline_tree": "",
+      "runs": [],
+      "accepted_at": "2026-12-09T07:41:55+08:00"
+    },
+    "T003": {
+      "title": "WeChat/Alipay isolated parsers, 4-tier categorization, bilateral mapping, two-pass commit and tamper-proof rollback",
+      "status": "DONE",
+      "design_version": "v4",
+      "session_id": "",
+      "baseline_tree": "",
+      "runs": [],
+      "accepted_at": "2026-12-09T13:12:04+08:00"
+    },
+    "T004": {
+      "title": "Frontend foundation, login, mobile quick record, transaction list and accounts",
+      "status": "DONE",
+      "design_version": "v4",
+      "session_id": "",
+      "baseline_tree": "f22bd41dbeeea4ba53dece1b8506fc0ebafa63a7",
+      "runs": [],
+      "accepted_at": "2026-12-09T13:19:13+08:00"
+    },
+    "T005": {
+      "title": "Desktop dashboard ECharts drill-down, bill import preview/mapping/rollback, budgets and categories",
+      "status": "DONE",
+      "design_version": "v4",
+      "session_id": "",
+      "baseline_tree": "",
+      "runs": [],
+      "accepted_at": "2026-12-09T13:25:37+08:00"
+    },
+    "T006": {
+      "title": "Capacitor Android packaging, Docker Compose deployment and backup/restore scripts",
+      "status": "DONE",
+      "design_version": "v4",
+      "session_id": "",
+      "baseline_tree": "",
+      "runs": [],
+      "accepted_at": "2026-12-09T13:25:38+08:00"
+    }
+  },
+  "log": [
+    {
+      "msg": "init .collab (design v1 DRAFT)",
+      "at": "2026-12-08T13:56:20+08:00",
+      "by": "gemini"
+    },
+    {
+      "by": "gemini",
+      "msg": "design v1 submitted for Codex review. ",
+      "at": "2026-12-08T14:21:35+08:00"
+    },
+    {
+      "at": "2026-12-08T15:42:54+08:00",
+      "by": "gemini",
+      "msg": "design bumped v1 -> v2 (DRAFT). address CODEX_REVIEW-v1 (21 CR items)"
+    },
+    {
+      "by": "gemini",
+      "msg": "design v2 submitted for Codex review. ",
+      "at": "2026-12-08T15:46:06+08:00"
+    },
+    {
+      "by": "gemini",
+      "at": "2026-12-08T17:47:51+08:00",
+      "msg": "design bumped v2 -> v3 (DRAFT). close CR-006, CR-013, CR-021 and CR-022..CR-025 from CODEX_REVIEW-v2"
+    },
+    {
+      "at": "2026-12-08T17:48:56+08:00",
+      "msg": "design v3 submitted for Codex review. ",
+      "by": "gemini"
+    },
+    {
+      "msg": "design v3 APPROVED. ",
+      "at": "2026-12-08T17:48:56+08:00",
+      "by": "gemini"
+    },
+    {
+      "by": "gemini",
+      "at": "2026-12-08T17:49:06+08:00",
+      "msg": "task T001 created: Backend foundation, PG16 DDL migrations, auth, accounts and categories"
+    },
+    {
+      "at": "2026-12-08T19:59:19+08:00",
+      "msg": "design bumped v3 -> v4 (DRAFT). resolve FB-T001-01: PG16-compatible refund_target_type column + ON DELETE SET NULL(id, type)",
+      "by": "gemini"
+    },
+    {
+      "by": "gemini",
+      "msg": "design v4 submitted for Codex review. ",
+      "at": "2026-12-08T19:59:48+08:00"
+    },
+    {
+      "at": "2026-12-08T19:59:48+08:00",
+      "msg": "design v4 APPROVED. ",
+      "by": "gemini"
+    },
+    {
+      "msg": "acceptance T001 => DONE. ",
+      "at": "2026-12-08T21:50:04+08:00",
+      "by": "gemini"
+    },
+    {
+      "at": "2026-12-08T21:50:04+08:00",
+      "by": "gemini",
+      "msg": "task T002 created: Ledger CRUD, transaction locking, idempotency, unified stats and budgets"
+    },
+    {
+      "at": "2026-12-09T07:17:55+08:00",
+      "msg": "acceptance T002 => REWORK. ",
+      "by": "gemini"
+    },
+    {
+      "at": "2026-12-09T07:41:55+08:00",
+      "by": "gemini",
+      "msg": "acceptance T002 => DONE. "
+    },
+    {
+      "at": "2026-12-09T07:41:55+08:00",
+      "msg": "task T003 created: WeChat/Alipay isolated parsers, 4-tier categorization, bilateral mapping, two-pass commit and tamper-proof rollback",
+      "by": "gemini"
+    },
+    {
+      "at": "2026-12-09T11:48:46+08:00",
+      "by": "gemini",
+      "msg": "acceptance T003 => REWORK. "
+    },
+    {
+      "at": "2026-12-09T13:12:04+08:00",
+      "by": "gemini",
+      "msg": "acceptance T003 => DONE. "
+    },
+    {
+      "at": "2026-12-09T13:12:05+08:00",
+      "by": "gemini",
+      "msg": "task T004 created: Frontend foundation, login, mobile quick record, transaction list and accounts"
+    },
+    {
+      "msg": "acceptance T004 => DONE. ",
+      "at": "2026-12-09T13:19:13+08:00",
+      "by": "gemini"
+    },
+    {
+      "by": "gemini",
+      "at": "2026-12-09T13:19:13+08:00",
+      "msg": "task T005 created: Desktop dashboard ECharts drill-down, bill import preview/mapping/rollback, budgets and categories"
+    },
+    {
+      "at": "2026-12-09T13:25:37+08:00",
+      "by": "gemini",
+      "msg": "acceptance T005 => DONE. "
+    },
+    {
+      "at": "2026-12-09T13:25:38+08:00",
+      "by": "gemini",
+      "msg": "task T006 created: Capacitor Android packaging, Docker Compose deployment and backup/restore scripts"
+    },
+    {
+      "by": "gemini",
+      "at": "2026-12-09T13:25:38+08:00",
+      "msg": "acceptance T006 => DONE. "
+    }
+  ]
+}

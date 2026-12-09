@@ -1,0 +1,26 @@
+# Collaboration changelog
+
+- 2026-12-08T13:56:20+08:00 [gemini] init .collab (design v1 DRAFT)
+- 2026-12-08T14:21:35+08:00 [gemini] design v1 submitted for Codex review. 
+- 2026-12-08T15:42:54+08:00 [gemini] design bumped v1 -> v2 (DRAFT). address CODEX_REVIEW-v1 (21 CR items)
+- 2026-12-08T15:46:06+08:00 [gemini] design v2 submitted for Codex review. 
+- 2026-12-08T17:47:51+08:00 [gemini] design bumped v2 -> v3 (DRAFT). close CR-006, CR-013, CR-021 and CR-022..CR-025 from CODEX_REVIEW-v2
+- 2026-12-08T17:48:56+08:00 [gemini] design v3 submitted for Codex review. 
+- 2026-12-08T17:48:56+08:00 [gemini] design v3 APPROVED. 
+- 2026-12-08T17:49:06+08:00 [gemini] task T001 created: Backend foundation, PG16 DDL migrations, auth, accounts and categories
+- 2026-12-08T19:59:19+08:00 [gemini] design bumped v3 -> v4 (DRAFT). resolve FB-T001-01: PG16-compatible refund_target_type column + ON DELETE SET NULL(id, type)
+- 2026-12-08T19:59:48+08:00 [gemini] design v4 submitted for Codex review. 
+- 2026-12-08T19:59:48+08:00 [gemini] design v4 APPROVED. 
+- 2026-12-08T21:50:04+08:00 [gemini] acceptance T001 => DONE. 
+- 2026-12-08T21:50:04+08:00 [gemini] task T002 created: Ledger CRUD, transaction locking, idempotency, unified stats and budgets
+- 2026-12-09T07:17:55+08:00 [gemini] acceptance T002 => REWORK. 
+- 2026-12-09T07:41:55+08:00 [gemini] acceptance T002 => DONE. 
+- 2026-12-09T07:41:55+08:00 [gemini] task T003 created: WeChat/Alipay isolated parsers, 4-tier categorization, bilateral mapping, two-pass commit and tamper-proof rollback
+- 2026-12-09T11:48:46+08:00 [gemini] acceptance T003 => REWORK. 
+- 2026-12-09T13:12:04+08:00 [gemini] acceptance T003 => DONE. 
+- 2026-12-09T13:12:05+08:00 [gemini] task T004 created: Frontend foundation, login, mobile quick record, transaction list and accounts
+- 2026-12-09T13:19:13+08:00 [gemini] acceptance T004 => DONE. 
+- 2026-12-09T13:19:13+08:00 [gemini] task T005 created: Desktop dashboard ECharts drill-down, bill import preview/mapping/rollback, budgets and categories
+- 2026-12-09T13:25:37+08:00 [gemini] acceptance T005 => DONE. 
+- 2026-12-09T13:25:38+08:00 [gemini] task T006 created: Capacitor Android packaging, Docker Compose deployment and backup/restore scripts
+- 2026-12-09T13:25:38+08:00 [gemini] acceptance T006 => DONE. 

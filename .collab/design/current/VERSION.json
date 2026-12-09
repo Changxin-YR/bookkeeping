@@ -1,0 +1,6 @@
+{
+  "updated": "2026-12-08T19:59:48+08:00",
+  "version": "v4",
+  "note": "Authoritative design version. Codex must build ONLY from .collab/design/current/ when status is APPROVED.",
+  "status": "APPROVED"
+}
