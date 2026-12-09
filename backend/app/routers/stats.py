@@ -25,7 +25,7 @@ def get_monthly_stats(
 
 @router.get("/trend", response_model=TrendResponse)
 def get_trend_stats(
-    months: Literal[6, 12] = Query(default=6),
+    months: int = Query(default=6),
     end_month: str | None = Query(default=None, pattern=r"^\d{4}-(0[1-9]|1[0-2])$"),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
