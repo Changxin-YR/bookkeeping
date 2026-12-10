@@ -76,3 +76,17 @@
 - 备份日志已加 `/etc/logrotate.d/bk-backup`（weekly / rotate 8 / compress / 0600），已强制轮转验证一次。
 - 旧 MySQL 数据目录已删除，归档 `/root/mysql-data-final-20261210-110904.tar.gz`（48 MB）保留，确认无用后可一并删除。
 - Android APK 未重新打包；`VITE_BASE_PATH` 默认 `/`，不影响 Capacitor 构建。
+
+## 7. 安卓安装包
+
+- 产物：`bookkeeping-v1.0-debug.apk`（4.65 MB，`applicationId=com.selfhost.bookkeeping`，
+  versionName `1.0`，minSdk 26，targetSdk 37，label「极简记账」，Debug 签名）。
+- 构建链（本机现装）：Temurin JDK 21.0.13.1（清华镜像）、Android cmdline-tools + `platforms;android-37.0` +
+  `build-tools;37.0.0`、Gradle 9.8.2（腾讯镜像，`services.gradle.org` 在国内被重置）、AGP 9.4.1。
+- 内置服务器地址：构建时注入 `VITE_DEFAULT_SERVER_URL=https://23331.cloud`，安装后无需在登录页
+  填写「配置服务器地址」即可直连；网页端未设置该变量，仍走同源 `/api/v1`。
+- 校验：`aapt2 dump badging` 元信息正确；`apksigner verify` 通过（Android Debug 证书）；
+  APK 内 `assets/public/assets/index-*.js` 已确认包含 `23331.cloud`；SHA-256
+  `2579AF1F48EA39560622F84995CE976A0BB38D3D23667B1AB0EA6F55AD676C3F`。
+- 注意：Debug 包允许明文 HTTP（便于模拟器/局域网联调），正式分发若要收紧需改回 Release 构建并配置签名。
+
