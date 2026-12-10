@@ -1,0 +1,20 @@
+const { chromium } = require('playwright-core');
+(async () => {
+  const browser = await chromium.launch({ executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', headless: true });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'zh-CN', timezoneId: 'Asia/Shanghai' });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type()==='error' && !m.text().includes('Failed to load resource')) errors.push(m.text()); });
+  await page.goto('http://127.0.0.1:18081/login', { waitUntil: 'networkidle' });
+  await page.locator('input[autocomplete="username"]').fill('admin');
+  await page.locator('input[autocomplete="current-password"]').fill('ComposePass!2026');
+  await page.locator('button[type="submit"]').click();
+  await page.waitForURL('**/dashboard');
+  await page.getByText('本月净支出').waitFor();
+  console.log('URL', page.url());
+  console.log('DASH', (await page.locator('body').innerText()).replace(/\s+/g,' ').slice(0,260));
+  console.log('ERRORS', JSON.stringify(errors));
+  await page.screenshot({ path: '../.qa/report/11-compose-dashboard.png', fullPage: true });
+  await browser.close();
+})().catch(e => { console.error(e); process.exit(1); });

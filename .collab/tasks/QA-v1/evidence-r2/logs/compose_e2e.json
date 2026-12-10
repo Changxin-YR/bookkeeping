@@ -1,0 +1,52 @@
+[
+  {
+    "name": "nginx 首页 200",
+    "ok": true,
+    "detail": "200"
+  },
+  {
+    "name": "nginx SPA fallback /dashboard",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "容器部署登录成功",
+    "ok": true,
+    "detail": "{\"access_token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk2Nzk3OTE0LCJleHAiOjE3OTkzODk5MTQsImlzcyI6ImJvb2trZWVwaW5nIn0.FgYLny5jghE-ObgpraPZ1RcJ0nI4EwX6oP2RrpDJprc\",\"token_type\":"
+  },
+  {
+    "name": "容器部署新增账户",
+    "ok": true,
+    "detail": "{\"id\":1,\"name\":\"部署测试账户\",\"account_type\":\"CASH\",\"initial_balance_cents\":100000,\"current_balance_cents\":100000,\"is_archived\":false,\"has_transactions\":false}"
+  },
+  {
+    "name": "缺分类返回 422",
+    "ok": true,
+    "detail": "{\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"category_id\",\"message\":\"非转账流水必须指定二级分类\"}]}"
+  },
+  {
+    "name": "容器部署记账成功",
+    "ok": true,
+    "detail": "{\"id\":1,\"tx_type\":\"EXPENSE\",\"amount_cents\":12345,\"account_id\":1,\"account_name\":\"部署测试账户\",\"account_is_archived\":false,\"to_account_id\":null,\"to_account_name\":null,\"category_id\":2,\"category_name\":\"早餐\",\"ca"
+  },
+  {
+    "name": "容器部署余额扣减正确",
+    "ok": true,
+    "detail": "87655"
+  },
+  {
+    "name": "容器 CORS 允许 https://localhost",
+    "ok": true,
+    "detail": "https://localhost"
+  },
+  {
+    "name": "11MB 经 nginx 到达 API 并返回 FILE_TOO_LARGE",
+    "ok": true,
+    "detail": "413 {\"code\":\"FILE_TOO_LARGE\",\"message\":\"账单文件超过 10 MB 限制\",\"detail\":{\"max_bytes\":10485760}}"
+  },
+  {
+    "name": "13MB 被 nginx client_max_body_size 拦截",
+    "ok": true,
+    "detail": "413"
+  }
+]

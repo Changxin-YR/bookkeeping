@@ -1,0 +1,28 @@
+const { chromium } = require('playwright-core');
+(async () => {
+  const browser = await chromium.launch({ executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', headless: true });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'zh-CN', timezoneId: 'Asia/Shanghai' });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.goto('http://127.0.0.1:8720/login', { waitUntil: 'networkidle' });
+  await page.locator('input[autocomplete="username"]').fill('qa_admin');
+  await page.locator('input[autocomplete="current-password"]').fill('QaPassw0rd!2026');
+  await page.locator('button[type="submit"]').click();
+  await page.waitForURL('**/dashboard');
+  await page.getByText('本月净支出').waitFor();
+  await page.waitForTimeout(800);
+  console.log('initial canvases', await page.locator('canvas').count());
+  await page.locator('input[type="month"]').fill('2027-03');
+  await page.waitForTimeout(1200);
+  console.log('empty message', (await page.locator('body').innerText()).includes('本月暂无正净支出分类数据'), 'canvases', await page.locator('canvas').count());
+  await page.locator('input[type="month"]').fill('2026-12');
+  await page.waitForTimeout(1500);
+  const canvases = await page.locator('canvas').count();
+  const pieCard = page.locator('div.rounded-xl').filter({ hasText: '一级分类支出占比' }).first();
+  const pieCanvases = await pieCard.locator('canvas').count();
+  const body = (await page.locator('body').innerText()).replace(/\s+/g,' ');
+  console.log(JSON.stringify({ canvases, pieCanvases, hasEmpty: body.includes('本月暂无正净支出分类数据'), hasFood: body.includes('餐饮美食'), errors }, null, 2));
+  await page.screenshot({ path: 'C:/Users/27363/Desktop/bookkeeping/.qa_pie_after_empty.png', fullPage: true });
+  await browser.close();
+})().catch(e => { console.error(e); process.exit(1); });

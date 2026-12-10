@@ -1,0 +1,27 @@
+{
+  "archived_l1": {
+    "id": 24,
+    "name": "医疗健康",
+    "is_archived": true
+  },
+  "active_child": {
+    "id": 25,
+    "name": "医疗",
+    "is_archived": false
+  },
+  "preview_match_source": "PLATFORM_MAP",
+  "preview_suggested_category_id": 25,
+  "commit_status": 422,
+  "commit_error": {
+    "code": "IMPORT_VALIDATION_FAILED",
+    "message": "导入行服务端校验失败",
+    "detail": [
+      {
+        "staging_id": 65,
+        "field": "category_id",
+        "code": "ARCHIVED",
+        "message": "不能引用已停用分类"
+      }
+    ]
+  }
+}

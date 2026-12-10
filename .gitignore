@@ -29,3 +29,11 @@ frontend/android/local.properties
 .DS_Store
 Thumbs.db
 *.log
+
+# Local QA grey-box waste / temporary build dirs
+.qa/
+.tmp_*
+.tmpbuild/
+
+# QA scratch scripts kept out of the repo
+.qa_*

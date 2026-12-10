@@ -1,0 +1,2225 @@
+{
+  "total": 443,
+  "passed": 443,
+  "failed": 0,
+  "failures": [],
+  "checks": [
+    {
+      "name": "健康检查 /health 返回 200",
+      "ok": true,
+      "detail": "status=200 body={\"status\":\"ok\",\"timezone\":\"Asia/Shanghai\"}"
+    },
+    {
+      "name": "健康检查时区为 Asia/Shanghai",
+      "ok": true,
+      "detail": "actual='Asia/Shanghai' expected='Asia/Shanghai'"
+    },
+    {
+      "name": "错误密码登录返回 401",
+      "ok": true,
+      "detail": "status=401 body={\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码错误\",\"detail\":null}"
+    },
+    {
+      "name": "不存在用户登录返回 401",
+      "ok": true,
+      "detail": "status=401 body={\"code\":\"INVALID_CREDENTIALS\",\"message\":\"用户名或密码错误\",\"detail\":null}"
+    },
+    {
+      "name": "正确账号密码登录成功",
+      "ok": true,
+      "detail": "status=200 body={\"access_token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk2Nzk3NjQ4LCJleHAiOjE3OTkzODk2NDgsImlzcyI6ImJvb2trZWVwaW5nIn0.4pEGIlNVcMakQIgKINUdwEOR7o2Z-QZFUs3IWo2A0Cs\",\"token_type\":\"bearer\",\"expires_in\":2592000,\"expires_at\":\"2027-01-08T14:27:28.529855+08:00\",\"user\":{\"id\":1,\"username\":\"qa_admin\"}}"
+    },
+    {
+      "name": "登录返回令牌与用户信息",
+      "ok": true,
+      "detail": "{'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk2Nzk3NjQ4LCJleHAiOjE3OTkzODk2NDgsImlzcyI6ImJvb2trZWVwaW5nIn0.4pEGIlNVcMakQIgKINUdwEOR7o2Z-QZFUs3IWo2A0Cs', 'token_type"
+    },
+    {
+      "name": "令牌有效期 30 天",
+      "ok": true,
+      "detail": "actual=2592000 expected=2592000"
+    },
+    {
+      "name": "GET /auth/me 返回当前用户",
+      "ok": true,
+      "detail": "actual='qa_admin' expected='qa_admin'"
+    },
+    {
+      "name": "未携带 Token 访问返回 401",
+      "ok": true,
+      "detail": "status=401 body={\"code\":\"INVALID_TOKEN\",\"message\":\"登录令牌无效\",\"detail\":null}"
+    },
+    {
+      "name": "畸形 Token 返回 401",
+      "ok": true,
+      "detail": "status=401 body={\"code\":\"INVALID_TOKEN\",\"message\":\"登录令牌无效\",\"detail\":null}"
+    },
+    {
+      "name": "伪造签名 Token 返回 401",
+      "ok": true,
+      "detail": "status=401 body={\"code\":\"INVALID_TOKEN\",\"message\":\"登录令牌无效\",\"detail\":null}"
+    },
+    {
+      "name": "过期 Token 返回 401 TOKEN_EXPIRED",
+      "ok": true,
+      "detail": "status=401 body={\"code\":\"TOKEN_EXPIRED\",\"message\":\"登录令牌已过期\",\"detail\":null}"
+    },
+    {
+      "name": "CORS 预检允许本地前端 Origin",
+      "ok": true,
+      "detail": "actual=200 expected=200"
+    },
+    {
+      "name": "CORS 预检返回允许来源",
+      "ok": true,
+      "detail": "actual='http://127.0.0.1:8720' expected='http://127.0.0.1:8720'"
+    },
+    {
+      "name": "新增账户「招商银行工资卡」",
+      "ok": true,
+      "detail": "status=201 body={\"id\":1,\"name\":\"招商银行工资卡\",\"account_type\":\"DEBIT_CARD\",\"initial_balance_cents\":12865000,\"current_balance_cents\":12865000,\"is_archived\":false,\"has_transactions\":false}"
+    },
+    {
+      "name": "账户「招商银行工资卡」当前余额=期初余额",
+      "ok": true,
+      "detail": "actual=12865000 expected=12865000"
+    },
+    {
+      "name": "新增账户「支付宝余额」",
+      "ok": true,
+      "detail": "status=201 body={\"id\":2,\"name\":\"支付宝余额\",\"account_type\":\"ALIPAY\",\"initial_balance_cents\":328655,\"current_balance_cents\":328655,\"is_archived\":false,\"has_transactions\":false}"
+    },
+    {
+      "name": "账户「支付宝余额」当前余额=期初余额",
+      "ok": true,
+      "detail": "actual=328655 expected=328655"
+    },
+    {
+      "name": "新增账户「微信零钱」",
+      "ok": true,
+      "detail": "status=201 body={\"id\":3,\"name\":\"微信零钱\",\"account_type\":\"WECHAT\",\"initial_balance_cents\":156220,\"current_balance_cents\":156220,\"is_archived\":false,\"has_transactions\":false}"
+    },
+    {
+      "name": "账户「微信零钱」当前余额=期初余额",
+      "ok": true,
+      "detail": "actual=156220 expected=156220"
+    },
+    {
+      "name": "新增账户「现金钱包」",
+      "ok": true,
+      "detail": "status=201 body={\"id\":4,\"name\":\"现金钱包\",\"account_type\":\"CASH\",\"initial_balance_cents\":58000,\"current_balance_cents\":58000,\"is_archived\":false,\"has_transactions\":false}"
+    },
+    {
+      "name": "账户「现金钱包」当前余额=期初余额",
+      "ok": true,
+      "detail": "actual=58000 expected=58000"
+    },
+    {
+      "name": "新增账户「招商银行信用卡」",
+      "ok": true,
+      "detail": "status=201 body={\"id\":5,\"name\":\"招商银行信用卡\",\"account_type\":\"CREDIT_CARD\",\"initial_balance_cents\":-234000,\"current_balance_cents\":-234000,\"is_archived\":false,\"has_transactions\":false}"
+    },
+    {
+      "name": "账户「招商银行信用卡」当前余额=期初余额",
+      "ok": true,
+      "detail": "actual=-234000 expected=-234000"
+    },
+    {
+      "name": "新增账户「交通银行储蓄卡」",
+      "ok": true,
+      "detail": "status=201 body={\"id\":6,\"name\":\"交通银行储蓄卡\",\"account_type\":\"DEBIT_CARD\",\"initial_balance_cents\":4500000,\"current_balance_cents\":4500000,\"is_archived\":false,\"has_transactions\":false}"
+    },
+    {
+      "name": "账户「交通银行储蓄卡」当前余额=期初余额",
+      "ok": true,
+      "detail": "actual=4500000 expected=4500000"
+    },
+    {
+      "name": "新增账户「待删除测试账户」",
+      "ok": true,
+      "detail": "status=201 body={\"id\":7,\"name\":\"待删除测试账户\",\"account_type\":\"OTHER\",\"initial_balance_cents\":0,\"current_balance_cents\":0,\"is_archived\":false,\"has_transactions\":false}"
+    },
+    {
+      "name": "账户「待删除测试账户」当前余额=期初余额",
+      "ok": true,
+      "detail": "actual=0 expected=0"
+    },
+    {
+      "name": "成功创建 7 个账户",
+      "ok": true,
+      "detail": "actual=7 expected=7"
+    },
+    {
+      "name": "重复账户名返回 409 DUPLICATE_RESOURCE",
+      "ok": true,
+      "detail": "status=409 body={\"code\":\"DUPLICATE_RESOURCE\",\"message\":\"资源已存在\",\"detail\":{\"field\":\"name\"}}"
+    },
+    {
+      "name": "空账户名返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"name\",\"message\":\"String should have at least 1 character\"}]}"
+    },
+    {
+      "name": "非法账户类型返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"account_type\",\"message\":\"Input should be 'CASH', 'DEBIT_CARD', 'CREDIT_CARD', 'WECHAT', 'ALIPAY' or 'OTHER'\"}]}"
+    },
+    {
+      "name": "编辑账户名称/类型",
+      "ok": true,
+      "detail": "status=200 body={\"id\":1,\"name\":\"招商银行储蓄卡\",\"account_type\":\"DEBIT_CARD\",\"initial_balance_cents\":12865000,\"current_balance_cents\":12865000,\"is_archived\":false,\"has_transactions\":false}"
+    },
+    {
+      "name": "编辑后名称生效",
+      "ok": true,
+      "detail": "actual='招商银行储蓄卡' expected='招商银行储蓄卡'"
+    },
+    {
+      "name": "编辑账户不影响余额",
+      "ok": true,
+      "detail": "actual=12865000 expected=12865000"
+    },
+    {
+      "name": "创建历史基线流水（用于删除保护）",
+      "ok": true,
+      "detail": "status=201 body={\"id\":1,\"tx_type\":\"EXPENSE\",\"amount_cents\":1000,\"account_id\":1,\"account_name\":\"招商银行储蓄卡\",\"account_is_archived\":false,\"to_account_id\":null,\"to_account_name\":null,\"category_id\":3,\"category_name\":\"午餐\",\"category_is_archived\":false,\"category_l1_id\":1,\"category_l1_name\":\"餐饮美食\",\"occurred_at\":\"2026-08-15T12:00:00+08:00\",\"merchant\":\"历史基线\",\"note\":\"用于删除保护\",\"source\":\"MANUAL\",\"import_batch_id\":null,\"refund_of_t"
+    },
+    {
+      "name": "编辑不存在账户返回 404",
+      "ok": true,
+      "detail": "status=404 body={\"code\":\"NOT_FOUND\",\"message\":\"资源不存在\",\"detail\":{\"resource\":\"account\",\"id\":999999}}"
+    },
+    {
+      "name": "停用账户成功",
+      "ok": true,
+      "detail": "{\"id\":9,\"name\":\"休眠测试账户\",\"account_type\":\"OTHER\",\"initial_balance_cents\":12345,\"current_balance_cents\":12345,\"is_archived\":true,\"has_transactions\":false}"
+    },
+    {
+      "name": "默认账户列表不含已停用账户",
+      "ok": true,
+      "detail": "['招商银行储蓄卡', '支付宝余额', '微信零钱', '现金钱包', '招商银行信用卡', '交通银行储蓄卡', '待删除测试账户']"
+    },
+    {
+      "name": "include_archived=true 含已停用账户",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "总资产含停用账户",
+      "ok": true,
+      "detail": "actual=17685220 expected=17685220"
+    },
+    {
+      "name": "启用资产不含停用账户",
+      "ok": true,
+      "detail": "actual=17672875 expected=17672875"
+    },
+    {
+      "name": "引用已停用账户记账返回 409 RESOURCE_ARCHIVED",
+      "ok": true,
+      "detail": "status=409 body={\"code\":\"RESOURCE_ARCHIVED\",\"message\":\"不能引用已停用资源\",\"detail\":{\"resource\":\"account\",\"id\":9}}"
+    },
+    {
+      "name": "删除无流水账户返回 204",
+      "ok": true,
+      "detail": "status=204 body="
+    },
+    {
+      "name": "删除后账户不可再访问",
+      "ok": true,
+      "detail": "status=404 body={\"code\":\"NOT_FOUND\",\"message\":\"资源不存在\",\"detail\":{\"resource\":\"account\",\"id\":9}}"
+    },
+    {
+      "name": "删除有流水账户返回 409 ACCOUNT_IN_USE",
+      "ok": true,
+      "detail": "status=409 body={\"code\":\"ACCOUNT_IN_USE\",\"message\":\"账户已关联历史流水，无法删除\",\"detail\":{\"transaction_count\":1}}"
+    },
+    {
+      "name": "删除无流水测试账户返回 204",
+      "ok": true,
+      "detail": "status=204 body="
+    },
+    {
+      "name": "默认支出分类一级数量为 9",
+      "ok": true,
+      "detail": "actual=9 expected=9"
+    },
+    {
+      "name": "默认收入分类一级数量为 3",
+      "ok": true,
+      "detail": "actual=3 expected=3"
+    },
+    {
+      "name": "默认一级分类共 12 个",
+      "ok": true,
+      "detail": "actual=12 expected=12"
+    },
+    {
+      "name": "默认分类下均有二级分类",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "新增一级分类「宠物」",
+      "ok": true,
+      "detail": "status=201 body={\"id\":53,\"parent_id\":null,\"level\":1,\"name\":\"宠物\",\"flow_type\":\"EXPENSE\",\"sort_order\":99,\"is_system\":false,\"is_archived\":false,\"has_transactions\":false,\"children\":[]}"
+    },
+    {
+      "name": "新增二级分类「宠物/猫粮」",
+      "ok": true,
+      "detail": "status=201 body={\"id\":54,\"parent_id\":53,\"level\":2,\"name\":\"猫粮\",\"flow_type\":\"EXPENSE\",\"sort_order\":0,\"is_system\":false,\"is_archived\":false,\"has_transactions\":false,\"children\":[]}"
+    },
+    {
+      "name": "同级重名二级分类返回 409",
+      "ok": true,
+      "detail": "status=409 body={\"code\":\"DUPLICATE_RESOURCE\",\"message\":\"资源已存在\",\"detail\":{\"field\":\"name\"}}"
+    },
+    {
+      "name": "子分类方向与父分类不一致返回 400",
+      "ok": true,
+      "detail": "status=400 body={\"code\":\"CATEGORY_FLOW_MISMATCH\",\"message\":\"分类方向与请求不匹配\",\"detail\":{\"flow_type\":\"INCOME\",\"parent_id\":53}}"
+    },
+    {
+      "name": "二级分类下再建分类返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"parent_id\",\"message\":\"父分类必须是一级分类\"}]}"
+    },
+    {
+      "name": "重命名二级分类",
+      "ok": true,
+      "detail": "status=200 body={\"id\":54,\"parent_id\":53,\"level\":2,\"name\":\"猫粮（升级版）\",\"flow_type\":\"EXPENSE\",\"sort_order\":5,\"is_system\":false,\"is_archived\":false,\"has_transactions\":false,\"children\":[]}"
+    },
+    {
+      "name": "重命名结果生效",
+      "ok": true,
+      "detail": "actual='猫粮（升级版）' expected='猫粮（升级版）'"
+    },
+    {
+      "name": "删除有子分类的一级分类返回 409",
+      "ok": true,
+      "detail": "status=409 body={\"code\":\"CATEGORY_HAS_CHILDREN\",\"message\":\"一级分类下仍有二级分类，无法删除\",\"detail\":{\"child_count\":1}}"
+    },
+    {
+      "name": "停用二级分类成功",
+      "ok": true,
+      "detail": "{\"id\":54,\"parent_id\":53,\"level\":2,\"name\":\"猫粮（升级版）\",\"flow_type\":\"EXPENSE\",\"sort_order\":5,\"is_system\":false,\"is_archived\":true,\"has_transactions\":false,\"children\":[]}"
+    },
+    {
+      "name": "引用已停用分类记账返回 409",
+      "ok": true,
+      "detail": "status=409 body={\"code\":\"RESOURCE_ARCHIVED\",\"message\":\"不能引用已停用资源\",\"detail\":{\"resource\":\"category\",\"id\":54}}"
+    },
+    {
+      "name": "删除无流水二级分类返回 204",
+      "ok": true,
+      "detail": "status=204 body="
+    },
+    {
+      "name": "删除无子分类一级分类返回 204",
+      "ok": true,
+      "detail": "status=204 body="
+    },
+    {
+      "name": "删除有流水二级分类返回 409 CATEGORY_IN_USE",
+      "ok": true,
+      "detail": "status=409 body={\"code\":\"CATEGORY_IN_USE\",\"message\":\"分类已关联历史流水，无法删除\",\"detail\":{\"transaction_count\":1}}"
+    },
+    {
+      "name": "按收入方向筛选分类",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "非法 flow_type 返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"query.flow_type\",\"message\":\"String should match pattern '^(EXPENSE|INCOME)$'\"}]}"
+    },
+    {
+      "name": "金额为 0 返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"amount_cents\",\"message\":\"Input should be greater than 0\"}]}"
+    },
+    {
+      "name": "金额为负返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"amount_cents\",\"message\":\"Input should be greater than 0\"}]}"
+    },
+    {
+      "name": "金额为浮点返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"amount_cents\",\"message\":\"Input should be a valid integer\"}]}"
+    },
+    {
+      "name": "转账双边账户相同返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"to_account_id\",\"message\":\"转账必须指定不同的转入账户\"}]}"
+    },
+    {
+      "name": "支出指定转入账户返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"to_account_id\",\"message\":\"非转账流水不能指定转入账户\"}]}"
+    },
+    {
+      "name": "转账指定分类返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"category_id\",\"message\":\"转账不能指定分类\"}]}"
+    },
+    {
+      "name": "引用一级分类返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"category_id\",\"message\":\"流水必须引用二级分类\"}]}"
+    },
+    {
+      "name": "非法时间格式返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"occurred_at\",\"message\":\"Input should be a valid datetime or date, invalid character in year\"}]}"
+    },
+    {
+      "name": "非法类型返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"tx_type\",\"message\":\"Input should be 'EXPENSE', 'INCOME', 'REFUND' or 'TRANSFER'\"}]}"
+    },
+    {
+      "name": "支出引用收入分类返回 400 CATEGORY_FLOW_MISMATCH",
+      "ok": true,
+      "detail": "status=400 body={\"code\":\"CATEGORY_FLOW_MISMATCH\",\"message\":\"分类方向与请求不匹配\",\"detail\":{\"tx_type\":\"EXPENSE\",\"category_id\":44}}"
+    },
+    {
+      "name": "退款指向不存在流水返回 404",
+      "ok": true,
+      "detail": "status=404 body={\"code\":\"NOT_FOUND\",\"message\":\"资源不存在\",\"detail\":{\"resource\":\"transaction\",\"id\":999999}}"
+    },
+    {
+      "name": "手工流水全部创建成功",
+      "ok": true,
+      "detail": "actual=33 expected=33"
+    },
+    {
+      "name": "手工流水后: 账户余额恒等式 招商银行储蓄卡",
+      "ok": true,
+      "detail": "actual=22086140 expected=22086140"
+    },
+    {
+      "name": "手工流水后: 账户余额恒等式 支付宝余额",
+      "ok": true,
+      "detail": "actual=39645 expected=39645"
+    },
+    {
+      "name": "手工流水后: 账户余额恒等式 微信零钱",
+      "ok": true,
+      "detail": "actual=257710 expected=257710"
+    },
+    {
+      "name": "手工流水后: 账户余额恒等式 现金钱包",
+      "ok": true,
+      "detail": "actual=51200 expected=51200"
+    },
+    {
+      "name": "手工流水后: 账户余额恒等式 招商银行信用卡",
+      "ok": true,
+      "detail": "actual=-402000 expected=-402000"
+    },
+    {
+      "name": "手工流水后: 账户余额恒等式 交通银行储蓄卡",
+      "ok": true,
+      "detail": "actual=4500000 expected=4500000"
+    },
+    {
+      "name": "创建退款流水 dec_refund_jd（指向流水 #24）",
+      "ok": true,
+      "detail": "status=201 body={\"id\":34,\"tx_type\":\"REFUND\",\"amount_cents\":29900,\"account_id\":2,\"account_name\":\"支付宝余额\",\"account_is_archived\":false,\"to_account_id\":null,\"to_account_name\":null,\"category_id\":15,\"category_name\":\"日用百货\",\"category_is_archived\":false,\"category_l1_id\":14,\"category_l1_name\":\"购物消费\",\"occurred_at\":\"2026-12-09T09:00:00+08:00\",\"merchant\":\"京东商城\",\"note\":\"京东部分退款\",\"source\":\"MANUAL\",\"import_batch_id\":null,\"refund_o"
+    },
+    {
+      "name": "退款 dec_refund_jd 记录原支出 ID",
+      "ok": true,
+      "detail": "actual=24 expected=24"
+    },
+    {
+      "name": "创建退款流水 dec_refund_travel（指向流水 #30）",
+      "ok": true,
+      "detail": "status=201 body={\"id\":35,\"tx_type\":\"REFUND\",\"amount_cents\":48000,\"account_id\":2,\"account_name\":\"支付宝余额\",\"account_is_archived\":false,\"to_account_id\":null,\"to_account_name\":null,\"category_id\":30,\"category_name\":\"旅游\",\"category_is_archived\":false,\"category_l1_id\":28,\"category_l1_name\":\"娱乐休闲\",\"occurred_at\":\"2026-12-09T09:10:00+08:00\",\"merchant\":\"携程旅行\",\"note\":\"演出门票退款\",\"source\":\"MANUAL\",\"import_batch_id\":null,\"refund_of_"
+    },
+    {
+      "name": "退款 dec_refund_travel 记录原支出 ID",
+      "ok": true,
+      "detail": "actual=30 expected=30"
+    },
+    {
+      "name": "创建退款流水 dec_refund_movie（指向流水 #26）",
+      "ok": true,
+      "detail": "status=201 body={\"id\":36,\"tx_type\":\"REFUND\",\"amount_cents\":6000,\"account_id\":2,\"account_name\":\"支付宝余额\",\"account_is_archived\":false,\"to_account_id\":null,\"to_account_name\":null,\"category_id\":29,\"category_name\":\"电影\",\"category_is_archived\":false,\"category_l1_id\":28,\"category_l1_name\":\"娱乐休闲\",\"occurred_at\":\"2026-12-09T09:20:00+08:00\",\"merchant\":\"万达影城\",\"note\":\"电影票退款\",\"source\":\"MANUAL\",\"import_batch_id\":null,\"refund_of_tr"
+    },
+    {
+      "name": "退款 dec_refund_movie 记录原支出 ID",
+      "ok": true,
+      "detail": "actual=26 expected=26"
+    },
+    {
+      "name": "创建退款流水 dec_refund_oct（指向流水 #10）",
+      "ok": true,
+      "detail": "status=201 body={\"id\":37,\"tx_type\":\"REFUND\",\"amount_cents\":89900,\"account_id\":2,\"account_name\":\"支付宝余额\",\"account_is_archived\":false,\"to_account_id\":null,\"to_account_name\":null,\"category_id\":16,\"category_name\":\"服饰鞋包\",\"category_is_archived\":false,\"category_l1_id\":14,\"category_l1_name\":\"购物消费\",\"occurred_at\":\"2026-12-09T09:30:00+08:00\",\"merchant\":\"优衣库\",\"note\":\"10月订单跨月退款\",\"source\":\"MANUAL\",\"import_batch_id\":null,\"refund"
+    },
+    {
+      "name": "退款 dec_refund_oct 记录原支出 ID",
+      "ok": true,
+      "detail": "actual=10 expected=10"
+    },
+    {
+      "name": "创建转账流水（招行 -> 微信零钱）",
+      "ok": true,
+      "detail": "status=201 body={\"id\":38,\"tx_type\":\"TRANSFER\",\"amount_cents\":100000,\"account_id\":1,\"account_name\":\"招商银行储蓄卡\",\"account_is_archived\":false,\"to_account_id\":3,\"to_account_name\":\"微信零钱\",\"category_id\":null,\"category_name\":null,\"category_is_archived\":null,\"category_l1_id\":null,\"category_l1_name\":null,\"occurred_at\":\"2026-12-09T09:40:00+08:00\",\"merchant\":\"\",\"note\":\"补充微信零钱\",\"source\":\"MANUAL\",\"import_batch_id\":null,\"refund_of"
+    },
+    {
+      "name": "退款与转账后: 账户余额恒等式 招商银行储蓄卡",
+      "ok": true,
+      "detail": "actual=21986140 expected=21986140"
+    },
+    {
+      "name": "退款与转账后: 账户余额恒等式 支付宝余额",
+      "ok": true,
+      "detail": "actual=213445 expected=213445"
+    },
+    {
+      "name": "退款与转账后: 账户余额恒等式 微信零钱",
+      "ok": true,
+      "detail": "actual=357710 expected=357710"
+    },
+    {
+      "name": "退款与转账后: 账户余额恒等式 现金钱包",
+      "ok": true,
+      "detail": "actual=51200 expected=51200"
+    },
+    {
+      "name": "退款与转账后: 账户余额恒等式 招商银行信用卡",
+      "ok": true,
+      "detail": "actual=-402000 expected=-402000"
+    },
+    {
+      "name": "退款与转账后: 账户余额恒等式 交通银行储蓄卡",
+      "ok": true,
+      "detail": "actual=4500000 expected=4500000"
+    },
+    {
+      "name": "12 月流水总数（含导入前手工数据）",
+      "ok": true,
+      "detail": "actual=20 expected=20"
+    },
+    {
+      "name": "12 月净支出（手工数据）",
+      "ok": true,
+      "detail": "actual=641860 expected=641860"
+    },
+    {
+      "name": "12 月总收入（手工数据）",
+      "ok": true,
+      "detail": "actual=3350000 expected=3350000"
+    },
+    {
+      "name": "12 月列表不串入 11 月流水",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "按类型筛选退款",
+      "ok": true,
+      "detail": "actual=4 expected=4"
+    },
+    {
+      "name": "按类型筛选转账",
+      "ok": true,
+      "detail": "actual=1 expected=1"
+    },
+    {
+      "name": "按类型筛选转账净支出为 0",
+      "ok": true,
+      "detail": "actual=0 expected=0"
+    },
+    {
+      "name": "按一级分类筛选",
+      "ok": true,
+      "detail": "{\"total\":3,\"scope_net_expense_cents\":11550,\"scope_income_cents\":0,\"items\":[{\"id\":27,\"tx_type\":\"EXPENSE\",\"amount_cents\":1200,\"account_id\":4,\"account_name\":\"现金钱包\",\"account_is_archived\":false,\"to_account"
+    },
+    {
+      "name": "按一级分类筛选数量",
+      "ok": true,
+      "detail": "actual=3 expected=3"
+    },
+    {
+      "name": "按账户筛选（含转入）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "关键字搜索商户",
+      "ok": true,
+      "detail": "actual=2 expected=2"
+    },
+    {
+      "name": "关键字搜索备注命中 7 条（4 退款 + 3 原单）",
+      "ok": true,
+      "detail": "actual=7 expected=7"
+    },
+    {
+      "name": "分页 page_size 生效",
+      "ok": true,
+      "detail": "actual=5 expected=5"
+    },
+    {
+      "name": "分页不重复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "非法月份查询返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"query.month\",\"message\":\"String should match pattern '^\\\\d{4}-(0[1-9]|1[0-2])$'\"}]}"
+    },
+    {
+      "name": "创建编辑链测试流水",
+      "ok": true,
+      "detail": "status=201 body={\"id\":39,\"tx_type\":\"EXPENSE\",\"amount_cents\":8888,\"account_id\":2,\"account_name\":\"支付宝余额\",\"account_is_archived\":false,\"to_account_id\":null,\"to_account_name\":null,\"category_id\":3,\"category_name\":\"午餐\",\"category_is_archived\":false,\"category_l1_id\":1,\"category_l1_name\":\"餐饮美食\",\"occurred_at\":\"2026-12-09T10:00:00+08:00\",\"merchant\":\"编辑测试商户\",\"note\":\"待编辑\",\"source\":\"MANUAL\",\"import_batch_id\":null,\"refund_of_tra"
+    },
+    {
+      "name": "修改金额成功",
+      "ok": true,
+      "detail": "actual=9999 expected=9999"
+    },
+    {
+      "name": "修改金额后: 账户余额恒等式 招商银行储蓄卡",
+      "ok": true,
+      "detail": "actual=21986140 expected=21986140"
+    },
+    {
+      "name": "修改金额后: 账户余额恒等式 支付宝余额",
+      "ok": true,
+      "detail": "actual=203446 expected=203446"
+    },
+    {
+      "name": "修改金额后: 账户余额恒等式 微信零钱",
+      "ok": true,
+      "detail": "actual=357710 expected=357710"
+    },
+    {
+      "name": "修改金额后: 账户余额恒等式 现金钱包",
+      "ok": true,
+      "detail": "actual=51200 expected=51200"
+    },
+    {
+      "name": "修改金额后: 账户余额恒等式 招商银行信用卡",
+      "ok": true,
+      "detail": "actual=-402000 expected=-402000"
+    },
+    {
+      "name": "修改金额后: 账户余额恒等式 交通银行储蓄卡",
+      "ok": true,
+      "detail": "actual=4500000 expected=4500000"
+    },
+    {
+      "name": "修改账户成功",
+      "ok": true,
+      "detail": "actual=4 expected=4"
+    },
+    {
+      "name": "修改账户后: 账户余额恒等式 招商银行储蓄卡",
+      "ok": true,
+      "detail": "actual=21986140 expected=21986140"
+    },
+    {
+      "name": "修改账户后: 账户余额恒等式 支付宝余额",
+      "ok": true,
+      "detail": "actual=213445 expected=213445"
+    },
+    {
+      "name": "修改账户后: 账户余额恒等式 微信零钱",
+      "ok": true,
+      "detail": "actual=357710 expected=357710"
+    },
+    {
+      "name": "修改账户后: 账户余额恒等式 现金钱包",
+      "ok": true,
+      "detail": "actual=41201 expected=41201"
+    },
+    {
+      "name": "修改账户后: 账户余额恒等式 招商银行信用卡",
+      "ok": true,
+      "detail": "actual=-402000 expected=-402000"
+    },
+    {
+      "name": "修改账户后: 账户余额恒等式 交通银行储蓄卡",
+      "ok": true,
+      "detail": "actual=4500000 expected=4500000"
+    },
+    {
+      "name": "修改类型为收入成功",
+      "ok": true,
+      "detail": "actual='INCOME' expected='INCOME'"
+    },
+    {
+      "name": "改类型后分类正确",
+      "ok": true,
+      "detail": "actual='其他收入' expected='其他收入'"
+    },
+    {
+      "name": "修改类型后: 账户余额恒等式 招商银行储蓄卡",
+      "ok": true,
+      "detail": "actual=21996139 expected=21996139"
+    },
+    {
+      "name": "修改类型后: 账户余额恒等式 支付宝余额",
+      "ok": true,
+      "detail": "actual=213445 expected=213445"
+    },
+    {
+      "name": "修改类型后: 账户余额恒等式 微信零钱",
+      "ok": true,
+      "detail": "actual=357710 expected=357710"
+    },
+    {
+      "name": "修改类型后: 账户余额恒等式 现金钱包",
+      "ok": true,
+      "detail": "actual=51200 expected=51200"
+    },
+    {
+      "name": "修改类型后: 账户余额恒等式 招商银行信用卡",
+      "ok": true,
+      "detail": "actual=-402000 expected=-402000"
+    },
+    {
+      "name": "修改类型后: 账户余额恒等式 交通银行储蓄卡",
+      "ok": true,
+      "detail": "actual=4500000 expected=4500000"
+    },
+    {
+      "name": "修改为转账成功且清空分类",
+      "ok": true,
+      "detail": "{'id': 39, 'tx_type': 'TRANSFER', 'amount_cents': 9999, 'account_id': 1, 'account_name': '招商银行储蓄卡', 'account_is_archived': False, 'to_account_id': 2, 'to_account_name': '支付宝余额', 'category_id': None, 'category_name': None, 'category_is_archived': None, 'category_l1_id': None, 'category_l1_name': None"
+    },
+    {
+      "name": "修改为转账后: 账户余额恒等式 招商银行储蓄卡",
+      "ok": true,
+      "detail": "actual=21976141 expected=21976141"
+    },
+    {
+      "name": "修改为转账后: 账户余额恒等式 支付宝余额",
+      "ok": true,
+      "detail": "actual=223444 expected=223444"
+    },
+    {
+      "name": "修改为转账后: 账户余额恒等式 微信零钱",
+      "ok": true,
+      "detail": "actual=357710 expected=357710"
+    },
+    {
+      "name": "修改为转账后: 账户余额恒等式 现金钱包",
+      "ok": true,
+      "detail": "actual=51200 expected=51200"
+    },
+    {
+      "name": "修改为转账后: 账户余额恒等式 招商银行信用卡",
+      "ok": true,
+      "detail": "actual=-402000 expected=-402000"
+    },
+    {
+      "name": "修改为转账后: 账户余额恒等式 交通银行储蓄卡",
+      "ok": true,
+      "detail": "actual=4500000 expected=4500000"
+    },
+    {
+      "name": "修改为退款并关联原支出",
+      "ok": true,
+      "detail": "{'id': 39, 'tx_type': 'REFUND', 'amount_cents': 9999, 'account_id': 2, 'account_name': '支付宝余额', 'account_is_archived': False, 'to_account_id': None, 'to_account_name': None, 'category_id': 3, 'category_name': '午餐', 'category_is_archived': False, 'category_l1_id': 1, 'category_l1_name': '餐饮美食', 'occu"
+    },
+    {
+      "name": "修改为退款后: 账户余额恒等式 招商银行储蓄卡",
+      "ok": true,
+      "detail": "actual=21986140 expected=21986140"
+    },
+    {
+      "name": "修改为退款后: 账户余额恒等式 支付宝余额",
+      "ok": true,
+      "detail": "actual=223444 expected=223444"
+    },
+    {
+      "name": "修改为退款后: 账户余额恒等式 微信零钱",
+      "ok": true,
+      "detail": "actual=357710 expected=357710"
+    },
+    {
+      "name": "修改为退款后: 账户余额恒等式 现金钱包",
+      "ok": true,
+      "detail": "actual=51200 expected=51200"
+    },
+    {
+      "name": "修改为退款后: 账户余额恒等式 招商银行信用卡",
+      "ok": true,
+      "detail": "actual=-402000 expected=-402000"
+    },
+    {
+      "name": "修改为退款后: 账户余额恒等式 交通银行储蓄卡",
+      "ok": true,
+      "detail": "actual=4500000 expected=4500000"
+    },
+    {
+      "name": "退款指向收入流水返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"refund_of_transaction_id\",\"message\":\"退款只能指向支出流水\"}]}"
+    },
+    {
+      "name": "改回支出并解除退款关联",
+      "ok": true,
+      "detail": "actual=None expected=None"
+    },
+    {
+      "name": "改回支出后: 账户余额恒等式 招商银行储蓄卡",
+      "ok": true,
+      "detail": "actual=21986140 expected=21986140"
+    },
+    {
+      "name": "改回支出后: 账户余额恒等式 支付宝余额",
+      "ok": true,
+      "detail": "actual=203446 expected=203446"
+    },
+    {
+      "name": "改回支出后: 账户余额恒等式 微信零钱",
+      "ok": true,
+      "detail": "actual=357710 expected=357710"
+    },
+    {
+      "name": "改回支出后: 账户余额恒等式 现金钱包",
+      "ok": true,
+      "detail": "actual=51200 expected=51200"
+    },
+    {
+      "name": "改回支出后: 账户余额恒等式 招商银行信用卡",
+      "ok": true,
+      "detail": "actual=-402000 expected=-402000"
+    },
+    {
+      "name": "改回支出后: 账户余额恒等式 交通银行储蓄卡",
+      "ok": true,
+      "detail": "actual=4500000 expected=4500000"
+    },
+    {
+      "name": "删除流水返回 204",
+      "ok": true,
+      "detail": "status=204 body="
+    },
+    {
+      "name": "删除流水后: 账户余额恒等式 招商银行储蓄卡",
+      "ok": true,
+      "detail": "actual=21986140 expected=21986140"
+    },
+    {
+      "name": "删除流水后: 账户余额恒等式 支付宝余额",
+      "ok": true,
+      "detail": "actual=213445 expected=213445"
+    },
+    {
+      "name": "删除流水后: 账户余额恒等式 微信零钱",
+      "ok": true,
+      "detail": "actual=357710 expected=357710"
+    },
+    {
+      "name": "删除流水后: 账户余额恒等式 现金钱包",
+      "ok": true,
+      "detail": "actual=51200 expected=51200"
+    },
+    {
+      "name": "删除流水后: 账户余额恒等式 招商银行信用卡",
+      "ok": true,
+      "detail": "actual=-402000 expected=-402000"
+    },
+    {
+      "name": "删除流水后: 账户余额恒等式 交通银行储蓄卡",
+      "ok": true,
+      "detail": "actual=4500000 expected=4500000"
+    },
+    {
+      "name": "重复删除流水返回 404",
+      "ok": true,
+      "detail": "status=404 body={\"code\":\"NOT_FOUND\",\"message\":\"资源不存在\",\"detail\":{\"resource\":\"transaction\",\"id\":39}}"
+    },
+    {
+      "name": "编辑不存在流水返回 404",
+      "ok": true,
+      "detail": "status=404 body={\"code\":\"NOT_FOUND\",\"message\":\"资源不存在\",\"detail\":{\"resource\":\"transaction\",\"id\":39}}"
+    },
+    {
+      "name": "幂等键同请求第 1 次返回 201",
+      "ok": true,
+      "detail": "status=201 body={\"id\":40,\"tx_type\":\"EXPENSE\",\"amount_cents\":12345,\"account_id\":3,\"account_name\":\"微信零钱\",\"account_is_archived\":false,\"to_account_id\":null,\"to_account_name\":null,\"category_id\":3,\"category_name\":\"午餐\",\"category_is_archived\":false,\"category_l1_id\":1,\"category_l1_name\":\"餐饮美食\",\"occurred_at\":\"2026-12-09T10:10:00+08:00\",\"merchant\":\"幂等测试商户\",\"note\":\"同 key 连发\",\"source\":\"MANUAL\",\"import_batch_id\":null,\"refund_o"
+    },
+    {
+      "name": "幂等键同请求第 2 次返回 201",
+      "ok": true,
+      "detail": "status=201 body={\"id\":40,\"note\":\"同 key 连发\",\"source\":\"MANUAL\",\"tx_type\":\"EXPENSE\",\"merchant\":\"幂等测试商户\",\"account_id\":3,\"category_id\":3,\"occurred_at\":\"2026-12-09T10:10:00+08:00\",\"account_name\":\"微信零钱\",\"amount_cents\":12345,\"category_name\":\"午餐\",\"to_account_id\":null,\"category_l1_id\":1,\"import_batch_id\":null,\"to_account_name\":null,\"category_l1_name\":\"餐饮美食\",\"account_is_archived\":false,\"category_is_archived\":false,\"refund_o"
+    },
+    {
+      "name": "幂等键同请求第 3 次返回 201",
+      "ok": true,
+      "detail": "status=201 body={\"id\":40,\"note\":\"同 key 连发\",\"source\":\"MANUAL\",\"tx_type\":\"EXPENSE\",\"merchant\":\"幂等测试商户\",\"account_id\":3,\"category_id\":3,\"occurred_at\":\"2026-12-09T10:10:00+08:00\",\"account_name\":\"微信零钱\",\"amount_cents\":12345,\"category_name\":\"午餐\",\"to_account_id\":null,\"category_l1_id\":1,\"import_batch_id\":null,\"to_account_name\":null,\"category_l1_name\":\"餐饮美食\",\"account_is_archived\":false,\"category_is_archived\":false,\"refund_o"
+    },
+    {
+      "name": "幂等键同请求第 4 次返回 201",
+      "ok": true,
+      "detail": "status=201 body={\"id\":40,\"note\":\"同 key 连发\",\"source\":\"MANUAL\",\"tx_type\":\"EXPENSE\",\"merchant\":\"幂等测试商户\",\"account_id\":3,\"category_id\":3,\"occurred_at\":\"2026-12-09T10:10:00+08:00\",\"account_name\":\"微信零钱\",\"amount_cents\":12345,\"category_name\":\"午餐\",\"to_account_id\":null,\"category_l1_id\":1,\"import_batch_id\":null,\"to_account_name\":null,\"category_l1_name\":\"餐饮美食\",\"account_is_archived\":false,\"category_is_archived\":false,\"refund_o"
+    },
+    {
+      "name": "幂等键同请求第 5 次返回 201",
+      "ok": true,
+      "detail": "status=201 body={\"id\":40,\"note\":\"同 key 连发\",\"source\":\"MANUAL\",\"tx_type\":\"EXPENSE\",\"merchant\":\"幂等测试商户\",\"account_id\":3,\"category_id\":3,\"occurred_at\":\"2026-12-09T10:10:00+08:00\",\"account_name\":\"微信零钱\",\"amount_cents\":12345,\"category_name\":\"午餐\",\"to_account_id\":null,\"category_l1_id\":1,\"import_batch_id\":null,\"to_account_name\":null,\"category_l1_name\":\"餐饮美食\",\"account_is_archived\":false,\"category_is_archived\":false,\"refund_o"
+    },
+    {
+      "name": "幂等键同请求只新增 1 条流水",
+      "ok": true,
+      "detail": "actual=1 expected=1"
+    },
+    {
+      "name": "幂等重放只扣款一次",
+      "ok": true,
+      "detail": "actual=12345 expected=12345"
+    },
+    {
+      "name": "同一幂等键不同 payload 返回 409",
+      "ok": true,
+      "detail": "status=409 body={\"code\":\"IDEMPOTENCY_KEY_REUSED\",\"message\":\"幂等键已用于不同请求\",\"detail\":null}"
+    },
+    {
+      "name": "删除幂等测试流水后总数减 1",
+      "ok": true,
+      "detail": "actual=38 expected=38"
+    },
+    {
+      "name": "删除后重放旧幂等键返回缓存 201",
+      "ok": true,
+      "detail": "status=201 body={\"id\":40,\"note\":\"同 key 连发\",\"source\":\"MANUAL\",\"tx_type\":\"EXPENSE\",\"merchant\":\"幂等测试商户\",\"account_id\":3,\"category_id\":3,\"occurred_at\":\"2026-12-09T10:10:00+08:00\",\"account_name\":\"微信零钱\",\"amount_cents\":12345,\"category_name\":\"午餐\",\"to_account_id\":null,\"category_l1_id\":1,\"import_batch_id\":null,\"to_account_name\":null,\"category_l1_name\":\"餐饮美食\",\"account_is_archived\":false,\"category_is_archived\":false,\"refund_o"
+    },
+    {
+      "name": "删除后重放旧幂等键不会重建流水",
+      "ok": true,
+      "detail": "actual=38 expected=38"
+    },
+    {
+      "name": "超长幂等键返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"Idempotency-Key\",\"message\":\"幂等键长度必须为 1 到 64 个字符\"}]}"
+    },
+    {
+      "name": "10 路并发同幂等键全部成功",
+      "ok": true,
+      "detail": "[201, 201, 201, 201, 201, 201, 201, 201, 201, 201]"
+    },
+    {
+      "name": "10 路并发同幂等键只写 1 条",
+      "ok": true,
+      "detail": "actual=1 expected=1"
+    },
+    {
+      "name": "并发幂等后: 账户余额恒等式 招商银行储蓄卡",
+      "ok": true,
+      "detail": "actual=21986140 expected=21986140"
+    },
+    {
+      "name": "并发幂等后: 账户余额恒等式 支付宝余额",
+      "ok": true,
+      "detail": "actual=213445 expected=213445"
+    },
+    {
+      "name": "并发幂等后: 账户余额恒等式 微信零钱",
+      "ok": true,
+      "detail": "actual=357710 expected=357710"
+    },
+    {
+      "name": "并发幂等后: 账户余额恒等式 现金钱包",
+      "ok": true,
+      "detail": "actual=50423 expected=50423"
+    },
+    {
+      "name": "并发幂等后: 账户余额恒等式 招商银行信用卡",
+      "ok": true,
+      "detail": "actual=-402000 expected=-402000"
+    },
+    {
+      "name": "并发幂等后: 账户余额恒等式 交通银行储蓄卡",
+      "ok": true,
+      "detail": "actual=4500000 expected=4500000"
+    },
+    {
+      "name": "清理并发幂等测试流水",
+      "ok": true,
+      "detail": "actual=1 expected=1"
+    },
+    {
+      "name": "清理并发幂等测试流水后: 账户余额恒等式 招商银行储蓄卡",
+      "ok": true,
+      "detail": "actual=21986140 expected=21986140"
+    },
+    {
+      "name": "清理并发幂等测试流水后: 账户余额恒等式 支付宝余额",
+      "ok": true,
+      "detail": "actual=213445 expected=213445"
+    },
+    {
+      "name": "清理并发幂等测试流水后: 账户余额恒等式 微信零钱",
+      "ok": true,
+      "detail": "actual=357710 expected=357710"
+    },
+    {
+      "name": "清理并发幂等测试流水后: 账户余额恒等式 现金钱包",
+      "ok": true,
+      "detail": "actual=51200 expected=51200"
+    },
+    {
+      "name": "清理并发幂等测试流水后: 账户余额恒等式 招商银行信用卡",
+      "ok": true,
+      "detail": "actual=-402000 expected=-402000"
+    },
+    {
+      "name": "清理并发幂等测试流水后: 账户余额恒等式 交通银行储蓄卡",
+      "ok": true,
+      "detail": "actual=4500000 expected=4500000"
+    },
+    {
+      "name": "并发 PUT/DELETE 无 5xx",
+      "ok": true,
+      "detail": "[200, 404, 404, 404, 404, 204, 404, 404, 404, 404]"
+    },
+    {
+      "name": "并发 PUT/DELETE 后: 账户余额恒等式 招商银行储蓄卡",
+      "ok": true,
+      "detail": "actual=21986140 expected=21986140"
+    },
+    {
+      "name": "并发 PUT/DELETE 后: 账户余额恒等式 支付宝余额",
+      "ok": true,
+      "detail": "actual=213445 expected=213445"
+    },
+    {
+      "name": "并发 PUT/DELETE 后: 账户余额恒等式 微信零钱",
+      "ok": true,
+      "detail": "actual=357710 expected=357710"
+    },
+    {
+      "name": "并发 PUT/DELETE 后: 账户余额恒等式 现金钱包",
+      "ok": true,
+      "detail": "actual=51200 expected=51200"
+    },
+    {
+      "name": "并发 PUT/DELETE 后: 账户余额恒等式 招商银行信用卡",
+      "ok": true,
+      "detail": "actual=-402000 expected=-402000"
+    },
+    {
+      "name": "并发 PUT/DELETE 后: 账户余额恒等式 交通银行储蓄卡",
+      "ok": true,
+      "detail": "actual=4500000 expected=4500000"
+    },
+    {
+      "name": "批量改分类混入收入流水返回 400",
+      "ok": true,
+      "detail": "status=400 body={\"code\":\"CATEGORY_FLOW_MISMATCH\",\"message\":\"分类方向与请求不匹配\",\"detail\":{\"tx_type\":\"INCOME\",\"category_id\":5}}"
+    },
+    {
+      "name": "批量改分类更新 2 条",
+      "ok": true,
+      "detail": "actual=2 expected=2"
+    },
+    {
+      "name": "批量改分类后按分类可查到 2 条",
+      "ok": true,
+      "detail": "actual=2 expected=2"
+    },
+    {
+      "name": "2026-09 净支出 == 分类净支出之和",
+      "ok": true,
+      "detail": "actual=497370 expected=497370"
+    },
+    {
+      "name": "2026-09 净支出 == 流水筛选范围净支出",
+      "ok": true,
+      "detail": "actual=497370 expected=497370"
+    },
+    {
+      "name": "2026-09 收入 == 流水筛选范围收入",
+      "ok": true,
+      "detail": "actual=2500000 expected=2500000"
+    },
+    {
+      "name": "2026-09 结余 == 收入 - 净支出",
+      "ok": true,
+      "detail": "actual=2002630 expected=2002630"
+    },
+    {
+      "name": "2026-09 总收入",
+      "ok": true,
+      "detail": "actual=2500000 expected=2500000"
+    },
+    {
+      "name": "2026-09 退款总额",
+      "ok": true,
+      "detail": "actual=0 expected=0"
+    },
+    {
+      "name": "2026-09 净支出",
+      "ok": true,
+      "detail": "actual=497370 expected=497370"
+    },
+    {
+      "name": "2026-10 净支出 == 分类净支出之和",
+      "ok": true,
+      "detail": "actual=122300 expected=122300"
+    },
+    {
+      "name": "2026-10 净支出 == 流水筛选范围净支出",
+      "ok": true,
+      "detail": "actual=122300 expected=122300"
+    },
+    {
+      "name": "2026-10 收入 == 流水筛选范围收入",
+      "ok": true,
+      "detail": "actual=2500000 expected=2500000"
+    },
+    {
+      "name": "2026-10 结余 == 收入 - 净支出",
+      "ok": true,
+      "detail": "actual=2377700 expected=2377700"
+    },
+    {
+      "name": "2026-10 总收入",
+      "ok": true,
+      "detail": "actual=2500000 expected=2500000"
+    },
+    {
+      "name": "2026-10 退款总额",
+      "ok": true,
+      "detail": "actual=0 expected=0"
+    },
+    {
+      "name": "2026-10 净支出",
+      "ok": true,
+      "detail": "actual=122300 expected=122300"
+    },
+    {
+      "name": "2026-11 净支出 == 分类净支出之和",
+      "ok": true,
+      "detail": "actual=679850 expected=679850"
+    },
+    {
+      "name": "2026-11 净支出 == 流水筛选范围净支出",
+      "ok": true,
+      "detail": "actual=679850 expected=679850"
+    },
+    {
+      "name": "2026-11 收入 == 流水筛选范围收入",
+      "ok": true,
+      "detail": "actual=2625000 expected=2625000"
+    },
+    {
+      "name": "2026-11 结余 == 收入 - 净支出",
+      "ok": true,
+      "detail": "actual=1945150 expected=1945150"
+    },
+    {
+      "name": "2026-11 总收入",
+      "ok": true,
+      "detail": "actual=2625000 expected=2625000"
+    },
+    {
+      "name": "2026-11 退款总额",
+      "ok": true,
+      "detail": "actual=0 expected=0"
+    },
+    {
+      "name": "2026-11 净支出",
+      "ok": true,
+      "detail": "actual=679850 expected=679850"
+    },
+    {
+      "name": "2026-12 净支出 == 分类净支出之和",
+      "ok": true,
+      "detail": "actual=641860 expected=641860"
+    },
+    {
+      "name": "2026-12 净支出 == 流水筛选范围净支出",
+      "ok": true,
+      "detail": "actual=641860 expected=641860"
+    },
+    {
+      "name": "2026-12 收入 == 流水筛选范围收入",
+      "ok": true,
+      "detail": "actual=3350000 expected=3350000"
+    },
+    {
+      "name": "2026-12 结余 == 收入 - 净支出",
+      "ok": true,
+      "detail": "actual=2708140 expected=2708140"
+    },
+    {
+      "name": "2026-12 总收入",
+      "ok": true,
+      "detail": "actual=3350000 expected=3350000"
+    },
+    {
+      "name": "2026-12 退款总额",
+      "ok": true,
+      "detail": "actual=173800 expected=173800"
+    },
+    {
+      "name": "2026-12 净支出",
+      "ok": true,
+      "detail": "actual=641860 expected=641860"
+    },
+    {
+      "name": "12 月购物净支出（含跨月退款）",
+      "ok": true,
+      "detail": "actual=55990 expected=55990"
+    },
+    {
+      "name": "12 月购物退款额（含跨月退款 899）",
+      "ok": true,
+      "detail": "actual=119800 expected=119800"
+    },
+    {
+      "name": "12 月娱乐净支出为负数",
+      "ok": true,
+      "detail": "actual=-12000 expected=-12000"
+    },
+    {
+      "name": "12 月娱乐退款额",
+      "ok": true,
+      "detail": "actual=54000 expected=54000"
+    },
+    {
+      "name": "12 月餐饮净支出",
+      "ok": true,
+      "detail": "actual=11550 expected=11550"
+    },
+    {
+      "name": "12 月居家净支出",
+      "ok": true,
+      "detail": "actual=552860 expected=552860"
+    },
+    {
+      "name": "10 月退款为 0（跨月退款计入 12 月）",
+      "ok": true,
+      "detail": "actual=0 expected=0"
+    },
+    {
+      "name": "10 月服饰消费未冲减",
+      "ok": true,
+      "detail": "actual=89900 expected=89900"
+    },
+    {
+      "name": "11 月含 11-30 23:59:59 流水",
+      "ok": true,
+      "detail": "actual=679850 expected=679850"
+    },
+    {
+      "name": "11-30 23:59:59 流水归属 11 月",
+      "ok": true,
+      "detail": "actual=1 expected=1"
+    },
+    {
+      "name": "11-30 23:59:59 流水不串入 12 月",
+      "ok": true,
+      "detail": "actual=0 expected=0"
+    },
+    {
+      "name": "12-01 00:00:00 流水归属 12 月",
+      "ok": true,
+      "detail": "actual=1 expected=1"
+    },
+    {
+      "name": "近 6 个月趋势点数",
+      "ok": true,
+      "detail": "actual=6 expected=6"
+    },
+    {
+      "name": "近 6 个月趋势起点",
+      "ok": true,
+      "detail": "actual='2026-07' expected='2026-07'"
+    },
+    {
+      "name": "近 6 个月趋势终点",
+      "ok": true,
+      "detail": "actual='2026-12' expected='2026-12'"
+    },
+    {
+      "name": "趋势 12 月净支出与月度统计一致",
+      "ok": true,
+      "detail": "actual=641860 expected=641860"
+    },
+    {
+      "name": "近 12 个月趋势点数",
+      "ok": true,
+      "detail": "actual=12 expected=12"
+    },
+    {
+      "name": "非法趋势月数返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"months\",\"message\":\"months 只能为 6 或 12\"}]}"
+    },
+    {
+      "name": "非法统计月份返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"query.month\",\"message\":\"String should match pattern '^\\\\d{4}-(0[1-9]|1[0-2])$'\"}]}"
+    },
+    {
+      "name": "未设置预算时总额状态为 UNSET",
+      "ok": true,
+      "detail": "actual='UNSET' expected='UNSET'"
+    },
+    {
+      "name": "预算页净支出与月度统计一致",
+      "ok": true,
+      "detail": "actual=641860 expected=641860"
+    },
+    {
+      "name": "预算页一级分类数量",
+      "ok": true,
+      "detail": "actual=9 expected=9"
+    },
+    {
+      "name": "设置月度总预算 7000 元",
+      "ok": true,
+      "detail": "status=200 body={\"month\":\"2026-12\",\"category_l1_id\":null,\"category_l1_name\":null,\"is_archived\":false,\"budget_cents\":700000,\"spent_cents\":641860,\"remaining_cents\":58140,\"usage_percent\":91.69,\"status\":\"WARNING\"}"
+    },
+    {
+      "name": "总预算 7000 元状态为 WARNING",
+      "ok": true,
+      "detail": "actual='WARNING' expected='WARNING'"
+    },
+    {
+      "name": "总预算使用率 91.69%",
+      "ok": true,
+      "detail": "actual=91.69 expected=91.69"
+    },
+    {
+      "name": "总预算剩余 581.40 元",
+      "ok": true,
+      "detail": "actual=58140 expected=58140"
+    },
+    {
+      "name": "设置「餐饮美食」预算 200.00 元",
+      "ok": true,
+      "detail": "status=200 body={\"month\":\"2026-12\",\"category_l1_id\":1,\"category_l1_name\":\"餐饮美食\",\"is_archived\":false,\"budget_cents\":20000,\"spent_cents\":11550,\"remaining_cents\":8450,\"usage_percent\":57.75,\"status\":\"NORMAL\"}"
+    },
+    {
+      "name": "设置「交通出行」预算 50.00 元",
+      "ok": true,
+      "detail": "status=200 body={\"month\":\"2026-12\",\"category_l1_id\":8,\"category_l1_name\":\"交通出行\",\"is_archived\":false,\"budget_cents\":5000,\"spent_cents\":4230,\"remaining_cents\":770,\"usage_percent\":84.6,\"status\":\"WARNING\"}"
+    },
+    {
+      "name": "设置「购物消费」预算 500.00 元",
+      "ok": true,
+      "detail": "status=200 body={\"month\":\"2026-12\",\"category_l1_id\":14,\"category_l1_name\":\"购物消费\",\"is_archived\":false,\"budget_cents\":50000,\"spent_cents\":55990,\"remaining_cents\":-5990,\"usage_percent\":111.98,\"status\":\"OVER\"}"
+    },
+    {
+      "name": "设置「居家生活」预算 6000.00 元",
+      "ok": true,
+      "detail": "status=200 body={\"month\":\"2026-12\",\"category_l1_id\":19,\"category_l1_name\":\"居家生活\",\"is_archived\":false,\"budget_cents\":600000,\"spent_cents\":552860,\"remaining_cents\":47140,\"usage_percent\":92.14,\"status\":\"WARNING\"}"
+    },
+    {
+      "name": "设置「医疗健康」预算 200.00 元",
+      "ok": true,
+      "detail": "status=200 body={\"month\":\"2026-12\",\"category_l1_id\":24,\"category_l1_name\":\"医疗健康\",\"is_archived\":false,\"budget_cents\":20000,\"spent_cents\":18640,\"remaining_cents\":1360,\"usage_percent\":93.2,\"status\":\"WARNING\"}"
+    },
+    {
+      "name": "设置「娱乐休闲」预算 500.00 元",
+      "ok": true,
+      "detail": "status=200 body={\"month\":\"2026-12\",\"category_l1_id\":28,\"category_l1_name\":\"娱乐休闲\",\"is_archived\":false,\"budget_cents\":50000,\"spent_cents\":-12000,\"remaining_cents\":62000,\"usage_percent\":0.0,\"status\":\"NORMAL\"}"
+    },
+    {
+      "name": "设置「教育学习」预算 50.00 元",
+      "ok": true,
+      "detail": "status=200 body={\"month\":\"2026-12\",\"category_l1_id\":37,\"category_l1_name\":\"教育学习\",\"is_archived\":false,\"budget_cents\":5000,\"spent_cents\":3990,\"remaining_cents\":1010,\"usage_percent\":79.8,\"status\":\"NORMAL\"}"
+    },
+    {
+      "name": "设置「人情往来」预算 100.00 元",
+      "ok": true,
+      "detail": "status=200 body={\"month\":\"2026-12\",\"category_l1_id\":33,\"category_l1_name\":\"人情往来\",\"is_archived\":false,\"budget_cents\":10000,\"spent_cents\":6600,\"remaining_cents\":3400,\"usage_percent\":66.0,\"status\":\"NORMAL\"}"
+    },
+    {
+      "name": "餐饮预算状态 NORMAL",
+      "ok": true,
+      "detail": "actual='NORMAL' expected='NORMAL'"
+    },
+    {
+      "name": "餐饮预算使用率 57.75%",
+      "ok": true,
+      "detail": "actual=57.75 expected=57.75"
+    },
+    {
+      "name": "交通预算状态 WARNING",
+      "ok": true,
+      "detail": "actual='WARNING' expected='WARNING'"
+    },
+    {
+      "name": "购物预算状态 OVER",
+      "ok": true,
+      "detail": "actual='OVER' expected='OVER'"
+    },
+    {
+      "name": "购物超支金额 59.90 元",
+      "ok": true,
+      "detail": "actual=-5990 expected=-5990"
+    },
+    {
+      "name": "居家预算使用率 92.14%",
+      "ok": true,
+      "detail": "actual=92.14 expected=92.14"
+    },
+    {
+      "name": "医疗预算状态 WARNING",
+      "ok": true,
+      "detail": "actual='WARNING' expected='WARNING'"
+    },
+    {
+      "name": "教育预算 79.8% 仍为 NORMAL",
+      "ok": true,
+      "detail": "actual='NORMAL' expected='NORMAL'"
+    },
+    {
+      "name": "娱乐净支出为负时使用率 0",
+      "ok": true,
+      "detail": "actual=0.0 expected=0.0"
+    },
+    {
+      "name": "娱乐净支出为负时剩余=预算-净支出",
+      "ok": true,
+      "detail": "actual=62000 expected=62000"
+    },
+    {
+      "name": "预算分类消耗之和 == 总消耗",
+      "ok": true,
+      "detail": "actual=641860 expected=641860"
+    },
+    {
+      "name": "预算恰好等于净支出时状态为 OVER",
+      "ok": true,
+      "detail": "actual='OVER' expected='OVER'"
+    },
+    {
+      "name": "预算恰好等于净支出时超支金额为 0",
+      "ok": true,
+      "detail": "actual=0 expected=0"
+    },
+    {
+      "name": "消耗率恰好 80.0% 时状态为 WARNING",
+      "ok": true,
+      "detail": "actual='WARNING' expected='WARNING'"
+    },
+    {
+      "name": "消耗率低于 80.0% 时状态为 NORMAL",
+      "ok": true,
+      "detail": "actual='NORMAL' expected='NORMAL'"
+    },
+    {
+      "name": "停用有预算和消耗的一级分类「医疗健康」",
+      "ok": true,
+      "detail": "status=200 body={\"id\":24,\"parent_id\":null,\"level\":1,\"name\":\"医疗健康\",\"flow_type\":\"EXPENSE\",\"sort_order\":0,\"is_system\":true,\"is_archived\":true,\"has_transactions\":false,\"children\":[]}"
+    },
+    {
+      "name": "已停用分类在预算页仍展示",
+      "ok": true,
+      "detail": "['餐饮美食', '交通出行', '购物消费', '居家生活', '医疗健康', '娱乐休闲', '人情往来', '教育学习', '其他支出']"
+    },
+    {
+      "name": "已停用分类带 is_archived 标记",
+      "ok": true,
+      "detail": "actual=True expected=True"
+    },
+    {
+      "name": "统计接口保留已停用分类并标记 is_archived",
+      "ok": true,
+      "detail": "actual=True expected=True"
+    },
+    {
+      "name": "统计接口分类加总仍等于总净支出",
+      "ok": true,
+      "detail": "actual=641860 expected=641860"
+    },
+    {
+      "name": "修改已停用分类预算返回 409",
+      "ok": true,
+      "detail": "status=409 body={\"code\":\"RESOURCE_ARCHIVED\",\"message\":\"不能引用已停用资源\",\"detail\":{\"resource\":\"category\",\"id\":24}}"
+    },
+    {
+      "name": "有预算的已停用分类仍展示",
+      "ok": true,
+      "detail": "{'month': '2026-12', 'category_l1_id': 33, 'category_l1_name': '人情往来', 'is_archived': True, 'budget_cents': 10000, 'spent_cents': 6600, 'remaining_cents': 3400, 'usage_percent': 66.0, 'status': 'NORMAL'}"
+    },
+    {
+      "name": "清除已停用分类预算",
+      "ok": true,
+      "detail": "status=200 body={\"month\":\"2026-12\",\"category_l1_id\":33,\"category_l1_name\":\"人情往来\",\"is_archived\":true,\"budget_cents\":null,\"spent_cents\":6600,\"remaining_cents\":null,\"usage_percent\":null,\"status\":\"UNSET\"}"
+    },
+    {
+      "name": "清除预算后仍有消费的已停用分类保留展示",
+      "ok": true,
+      "detail": "{'month': '2026-12', 'category_l1_id': 33, 'category_l1_name': '人情往来', 'is_archived': True, 'budget_cents': None, 'spent_cents': 6600, 'remaining_cents': None, 'usage_percent': None, 'status': 'UNSET'}"
+    },
+    {
+      "name": "清除总预算后状态 UNSET",
+      "ok": true,
+      "detail": "actual='UNSET' expected='UNSET'"
+    },
+    {
+      "name": "清除总预算后预算金额为空",
+      "ok": true,
+      "detail": "actual=None expected=None"
+    },
+    {
+      "name": "净支出超过预算时状态 OVER",
+      "ok": true,
+      "detail": "actual='OVER' expected='OVER'"
+    },
+    {
+      "name": "超支金额 418.60 元",
+      "ok": true,
+      "detail": "actual=-41860 expected=-41860"
+    },
+    {
+      "name": "沿用 2026-12 预算到 2027-01",
+      "ok": true,
+      "detail": "status=200 body={\"month\":\"2027-01\",\"total\":{\"month\":\"2027-01\",\"category_l1_id\":null,\"category_l1_name\":null,\"is_archived\":false,\"budget_cents\":700000,\"spent_cents\":0,\"remaining_cents\":700000,\"usage_percent\":0.0,\"status\":\"NORMAL\"},\"categories\":[{\"month\":\"2027-01\",\"category_l1_id\":1,\"category_l1_name\":\"餐饮美食\",\"is_archived\":false,\"budget_cents\":20000,\"spent_cents\":0,\"remaining_cents\":20000,\"usage_percent\":0.0,\"status"
+    },
+    {
+      "name": "沿用预算复制了启用分类",
+      "ok": true,
+      "detail": "{'教育学习', '交通出行', '餐饮美食', '购物消费', '居家生活', '娱乐休闲'}"
+    },
+    {
+      "name": "沿用预算跳过已停用分类",
+      "ok": true,
+      "detail": "{'教育学习', '交通出行', '餐饮美食', '购物消费', '居家生活', '娱乐休闲'}"
+    },
+    {
+      "name": "沿用后总预算一致",
+      "ok": true,
+      "detail": "actual=700000 expected=700000"
+    },
+    {
+      "name": "上月无预算时沿用返回 404",
+      "ok": true,
+      "detail": "status=404 body={\"code\":\"PREVIOUS_MONTH_NO_BUDGET\",\"message\":\"上月无任何预算可沿用\",\"detail\":{\"previous_month\":\"2029-12\"}}"
+    },
+    {
+      "name": "预算引用二级分类返回 400",
+      "ok": true,
+      "detail": "status=400 body={\"code\":\"CATEGORY_FLOW_MISMATCH\",\"message\":\"分类方向与请求不匹配\",\"detail\":{\"category_id\":3}}"
+    },
+    {
+      "name": "预算引用不存在分类返回 404",
+      "ok": true,
+      "detail": "status=404 body={\"code\":\"NOT_FOUND\",\"message\":\"资源不存在\",\"detail\":{\"resource\":\"category\",\"id\":999999}}"
+    },
+    {
+      "name": "预算金额为 0 返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"amount_cents\",\"message\":\"Input should be greater than 0\"}]}"
+    },
+    {
+      "name": "非法预算月份返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"query.month\",\"message\":\"String should match pattern '^\\\\d{4}-(0[1-9]|1[0-2])$'\"}]}"
+    },
+    {
+      "name": "微信 .xlsx 预览成功",
+      "ok": true,
+      "detail": "status=200 body={\"batch_id\":1,\"source\":\"WECHAT\",\"filename\":\"wechat_2026_12.xlsx\",\"expires_at\":\"2026-12-10T06:27:32.022229Z\",\"summary\":{\"total_rows\":11,\"invalid_rows\":1,\"duplicate_rows_hint\":0,\"valid_rows\":10,\"expense_cents\":177660,\"income_cents\":0,\"refund_cents\":8880,\"transfer_count\":1,\"unconfirmed_count\":2,\"collision_count\":0},\"unmapped_pay_methods\":[\"微信零钱\",\"招商银行储蓄卡(1234)\"],\"rows\":[{\"staging_id\":1,\"row_index\":6,"
+    },
+    {
+      "name": "微信 xlsx 有效行数",
+      "ok": true,
+      "detail": "actual=10 expected=10"
+    },
+    {
+      "name": "微信 xlsx 无效行数（交易关闭）",
+      "ok": true,
+      "detail": "actual=1 expected=1"
+    },
+    {
+      "name": "微信 xlsx 有效支出合计",
+      "ok": true,
+      "detail": "actual=177660 expected=177660"
+    },
+    {
+      "name": "微信 xlsx 退款合计",
+      "ok": true,
+      "detail": "actual=8880 expected=8880"
+    },
+    {
+      "name": "微信 xlsx 转账数",
+      "ok": true,
+      "detail": "actual=1 expected=1"
+    },
+    {
+      "name": "微信 xlsx 待确认数",
+      "ok": true,
+      "detail": "actual=2 expected=2"
+    },
+    {
+      "name": "微信 xlsx 动态定位表头并解析 Excel 原生日期",
+      "ok": true,
+      "detail": "2026-12-02T12:31:20+08:00"
+    },
+    {
+      "name": "微信 xlsx 未映射支付方式被列出",
+      "ok": true,
+      "detail": "['微信零钱', '招商银行储蓄卡(1234)']"
+    },
+    {
+      "name": "美团命中关键词规则",
+      "ok": true,
+      "detail": "actual='KEYWORD_RULE' expected='KEYWORD_RULE'"
+    },
+    {
+      "name": "退款回溯到原支出分类",
+      "ok": true,
+      "detail": "actual='REFUND_TRACE' expected='REFUND_TRACE'"
+    },
+    {
+      "name": "个人收款码标记待确认",
+      "ok": true,
+      "detail": "actual='UNCONFIRMED' expected='UNCONFIRMED'"
+    },
+    {
+      "name": "提现识别为内部转账",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "微信 xlsx 确认入库",
+      "ok": true,
+      "detail": "status=200 body={\"batch_id\":1,\"status\":\"COMMITTED\",\"imported_rows\":10,\"skipped_rows\":0}"
+    },
+    {
+      "name": "微信 xlsx 入库新增 10 条",
+      "ok": true,
+      "detail": "actual=10 expected=10"
+    },
+    {
+      "name": "微信 xlsx 入库跳过 0 条",
+      "ok": true,
+      "detail": "actual=0 expected=0"
+    },
+    {
+      "name": "微信导入后微信零钱余额变化",
+      "ok": true,
+      "detail": "actual=-85380 expected=-85380"
+    },
+    {
+      "name": "微信导入后招行余额变化",
+      "ok": true,
+      "detail": "actual=-83400 expected=-83400"
+    },
+    {
+      "name": "微信导入后: 账户余额恒等式 招商银行储蓄卡",
+      "ok": true,
+      "detail": "actual=21902740 expected=21902740"
+    },
+    {
+      "name": "微信导入后: 账户余额恒等式 支付宝余额",
+      "ok": true,
+      "detail": "actual=213445 expected=213445"
+    },
+    {
+      "name": "微信导入后: 账户余额恒等式 微信零钱",
+      "ok": true,
+      "detail": "actual=272330 expected=272330"
+    },
+    {
+      "name": "微信导入后: 账户余额恒等式 现金钱包",
+      "ok": true,
+      "detail": "actual=51200 expected=51200"
+    },
+    {
+      "name": "微信导入后: 账户余额恒等式 招商银行信用卡",
+      "ok": true,
+      "detail": "actual=-402000 expected=-402000"
+    },
+    {
+      "name": "微信导入后: 账户余额恒等式 交通银行储蓄卡",
+      "ok": true,
+      "detail": "actual=4500000 expected=4500000"
+    },
+    {
+      "name": "重复上传微信账单全部标记重复",
+      "ok": true,
+      "detail": "actual=10 expected=10"
+    },
+    {
+      "name": "重复上传预览到账账户自动回填",
+      "ok": true,
+      "detail": "actual=3 expected=3"
+    },
+    {
+      "name": "双边转账映射自动回填",
+      "ok": true,
+      "detail": "{'staging_id': 14, 'row_index': 9, 'tx_type': 'TRANSFER', 'amount_cents': 50000, 'occurred_at': '2026-12-05T09:59:59.999999+08:00', 'merchant': '招商银行储蓄卡(1234)', 'item_desc': '/', 'raw_tx_kind': '零钱提现', 'raw_pay_method': '微信零钱', 'suggested_account_id': 3, 'suggested_to_account_id': 1, 'suggested_category_id': None, 'match_source': 'TRANSFER', 'is_duplicate': True, 'is_hash_id': False, 'id_collision': False, 'parent_external_tx_id': None}"
+    },
+    {
+      "name": "全重复批次入库新增 0",
+      "ok": true,
+      "detail": "actual=0 expected=0"
+    },
+    {
+      "name": "全重复批次跳过 10",
+      "ok": true,
+      "detail": "actual=10 expected=10"
+    },
+    {
+      "name": "旧版微信 CSV 预览成功",
+      "ok": true,
+      "detail": "status=200 body={\"batch_id\":3,\"source\":\"WECHAT\",\"filename\":\"wechat_2026_12_reordered.csv\",\"expires_at\":\"2026-12-10T06:27:32.298097Z\",\"summary\":{\"total_rows\":6,\"invalid_rows\":0,\"duplicate_rows_hint\":4,\"valid_rows\":6,\"expense_cents\":18350,\"income_cents\":0,\"refund_cents\":8880,\"transfer_count\":1,\"unconfirmed_count\":0,\"collision_count\":0},\"unmapped_pay_methods\":[],\"rows\":[{\"staging_id\":21,\"row_index\":4,\"tx_type\":\"REFU"
+    },
+    {
+      "name": "跨文件乱序重传识别 4 条重复",
+      "ok": true,
+      "detail": "actual=4 expected=4"
+    },
+    {
+      "name": "跨文件乱序重传新增 2 条",
+      "ok": true,
+      "detail": "actual=2 expected=2"
+    },
+    {
+      "name": "跨文件部分重复入库新增 2",
+      "ok": true,
+      "detail": "actual=2 expected=2"
+    },
+    {
+      "name": "跨文件部分重复入库跳过 4",
+      "ok": true,
+      "detail": "actual=4 expected=4"
+    },
+    {
+      "name": "跨文件部分去重后: 账户余额恒等式 招商银行储蓄卡",
+      "ok": true,
+      "detail": "actual=21902740 expected=21902740"
+    },
+    {
+      "name": "跨文件部分去重后: 账户余额恒等式 支付宝余额",
+      "ok": true,
+      "detail": "actual=213445 expected=213445"
+    },
+    {
+      "name": "跨文件部分去重后: 账户余额恒等式 微信零钱",
+      "ok": true,
+      "detail": "actual=264330 expected=264330"
+    },
+    {
+      "name": "跨文件部分去重后: 账户余额恒等式 现金钱包",
+      "ok": true,
+      "detail": "actual=51200 expected=51200"
+    },
+    {
+      "name": "跨文件部分去重后: 账户余额恒等式 招商银行信用卡",
+      "ok": true,
+      "detail": "actual=-402000 expected=-402000"
+    },
+    {
+      "name": "跨文件部分去重后: 账户余额恒等式 交通银行储蓄卡",
+      "ok": true,
+      "detail": "actual=4500000 expected=4500000"
+    },
+    {
+      "name": "整批撤销微信批次",
+      "ok": true,
+      "detail": "status=200 body={\"batch_id\":1,\"status\":\"ROLLED_BACK\",\"deleted_rows\":10}"
+    },
+    {
+      "name": "整批撤销删除 10 条",
+      "ok": true,
+      "detail": "actual=10 expected=10"
+    },
+    {
+      "name": "撤销后微信零钱余额精确回退",
+      "ok": true,
+      "detail": "actual=349710 expected=349710"
+    },
+    {
+      "name": "撤销后招行余额精确回退",
+      "ok": true,
+      "detail": "actual=21986140 expected=21986140"
+    },
+    {
+      "name": "撤销微信批次后: 账户余额恒等式 招商银行储蓄卡",
+      "ok": true,
+      "detail": "actual=21986140 expected=21986140"
+    },
+    {
+      "name": "撤销微信批次后: 账户余额恒等式 支付宝余额",
+      "ok": true,
+      "detail": "actual=213445 expected=213445"
+    },
+    {
+      "name": "撤销微信批次后: 账户余额恒等式 微信零钱",
+      "ok": true,
+      "detail": "actual=349710 expected=349710"
+    },
+    {
+      "name": "撤销微信批次后: 账户余额恒等式 现金钱包",
+      "ok": true,
+      "detail": "actual=51200 expected=51200"
+    },
+    {
+      "name": "撤销微信批次后: 账户余额恒等式 招商银行信用卡",
+      "ok": true,
+      "detail": "actual=-402000 expected=-402000"
+    },
+    {
+      "name": "撤销微信批次后: 账户余额恒等式 交通银行储蓄卡",
+      "ok": true,
+      "detail": "actual=4500000 expected=4500000"
+    },
+    {
+      "name": "重复撤销返回 409",
+      "ok": true,
+      "detail": "status=409 body={\"code\":\"BATCH_ALREADY_ROLLED_BACK\",\"message\":\"BATCH_ALREADY_ROLLED_BACK\",\"detail\":{\"batch_id\":1,\"status\":\"ROLLED_BACK\"}}"
+    },
+    {
+      "name": "支付宝 GB18030 编码账单预览成功",
+      "ok": true,
+      "detail": "status=200 body={\"batch_id\":4,\"source\":\"ALIPAY\",\"filename\":\"alipay_2026_12_gb18030.csv\",\"expires_at\":\"2026-12-10T06:27:32.560146Z\",\"summary\":{\"total_rows\":8,\"invalid_rows\":1,\"duplicate_rows_hint\":0,\"valid_rows\":7,\"expense_cents\":30460,\"income_cents\":50000,\"refund_cents\":6660,\"transfer_count\":1,\"unconfirmed_count\":1,\"collision_count\":0},\"unmapped_pay_methods\":[\"余额宝\",\"花呗\",\"余额\"],\"rows\":[{\"staging_id\":27,\"row_index\":"
+    },
+    {
+      "name": "支付宝支出合计（含 ¥ 与千分位清洗）",
+      "ok": true,
+      "detail": "actual=30460 expected=30460"
+    },
+    {
+      "name": "支付宝收入合计",
+      "ok": true,
+      "detail": "actual=50000 expected=50000"
+    },
+    {
+      "name": "支付宝退款合计",
+      "ok": true,
+      "detail": "actual=6660 expected=6660"
+    },
+    {
+      "name": "支付宝转账数",
+      "ok": true,
+      "detail": "actual=1 expected=1"
+    },
+    {
+      "name": "支付宝无效行数（交易关闭）",
+      "ok": true,
+      "detail": "actual=1 expected=1"
+    },
+    {
+      "name": "支付宝字段不含残留制表符",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "支付宝千分位金额解析正确",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "支付宝收入行命中收入方向关键字",
+      "ok": true,
+      "detail": "actual='UNCONFIRMED' expected='UNCONFIRMED'"
+    },
+    {
+      "name": "支付宝退款行按退款标记归类",
+      "ok": true,
+      "detail": "actual='KEYWORD_RULE' expected='KEYWORD_RULE'"
+    },
+    {
+      "name": "支付宝 GB18030 确认入库",
+      "ok": true,
+      "detail": "status=200 body={\"batch_id\":4,\"status\":\"COMMITTED\",\"imported_rows\":7,\"skipped_rows\":0}"
+    },
+    {
+      "name": "支付宝 GB18030 入库 7 条",
+      "ok": true,
+      "detail": "actual=7 expected=7"
+    },
+    {
+      "name": "支付宝导入后支付宝余额变化",
+      "ok": true,
+      "detail": "actual=-68130 expected=-68130"
+    },
+    {
+      "name": "支付宝导入后信用卡变化",
+      "ok": true,
+      "detail": "actual=-5670 expected=-5670"
+    },
+    {
+      "name": "支付宝导入后招行收到转账",
+      "ok": true,
+      "detail": "actual=100000 expected=100000"
+    },
+    {
+      "name": "支付宝导入后: 账户余额恒等式 招商银行储蓄卡",
+      "ok": true,
+      "detail": "actual=22086140 expected=22086140"
+    },
+    {
+      "name": "支付宝导入后: 账户余额恒等式 支付宝余额",
+      "ok": true,
+      "detail": "actual=145315 expected=145315"
+    },
+    {
+      "name": "支付宝导入后: 账户余额恒等式 微信零钱",
+      "ok": true,
+      "detail": "actual=349710 expected=349710"
+    },
+    {
+      "name": "支付宝导入后: 账户余额恒等式 现金钱包",
+      "ok": true,
+      "detail": "actual=51200 expected=51200"
+    },
+    {
+      "name": "支付宝导入后: 账户余额恒等式 招商银行信用卡",
+      "ok": true,
+      "detail": "actual=-407670 expected=-407670"
+    },
+    {
+      "name": "支付宝导入后: 账户余额恒等式 交通银行储蓄卡",
+      "ok": true,
+      "detail": "actual=4500000 expected=4500000"
+    },
+    {
+      "name": "支付宝 UTF-8-SIG 编码账单预览成功",
+      "ok": true,
+      "detail": "status=200 body={\"batch_id\":5,\"source\":\"ALIPAY\",\"filename\":\"alipay_2026_12_utf8sig.csv\",\"expires_at\":\"2026-12-10T06:27:32.697387Z\",\"summary\":{\"total_rows\":8,\"invalid_rows\":1,\"duplicate_rows_hint\":7,\"valid_rows\":7,\"expense_cents\":30460,\"income_cents\":50000,\"refund_cents\":6660,\"transfer_count\":1,\"unconfirmed_count\":1,\"collision_count\":0},\"unmapped_pay_methods\":[],\"rows\":[{\"staging_id\":34,\"row_index\":6,\"tx_type\":\"EX"
+    },
+    {
+      "name": "UTF-8-SIG 与 GB18030 解析结果行数一致",
+      "ok": true,
+      "detail": "actual=7 expected=7"
+    },
+    {
+      "name": "UTF-8-SIG 同账单跨编码全部识别重复",
+      "ok": true,
+      "detail": "actual=7 expected=7"
+    },
+    {
+      "name": "UTF-8-SIG 重复批次入库新增 0",
+      "ok": true,
+      "detail": "actual=0 expected=0"
+    },
+    {
+      "name": "支付宝整批撤销 7 条",
+      "ok": true,
+      "detail": "actual=7 expected=7"
+    },
+    {
+      "name": "撤销支付宝批次后: 账户余额恒等式 招商银行储蓄卡",
+      "ok": true,
+      "detail": "actual=21986140 expected=21986140"
+    },
+    {
+      "name": "撤销支付宝批次后: 账户余额恒等式 支付宝余额",
+      "ok": true,
+      "detail": "actual=213445 expected=213445"
+    },
+    {
+      "name": "撤销支付宝批次后: 账户余额恒等式 微信零钱",
+      "ok": true,
+      "detail": "actual=349710 expected=349710"
+    },
+    {
+      "name": "撤销支付宝批次后: 账户余额恒等式 现金钱包",
+      "ok": true,
+      "detail": "actual=51200 expected=51200"
+    },
+    {
+      "name": "撤销支付宝批次后: 账户余额恒等式 招商银行信用卡",
+      "ok": true,
+      "detail": "actual=-402000 expected=-402000"
+    },
+    {
+      "name": "撤销支付宝批次后: 账户余额恒等式 交通银行储蓄卡",
+      "ok": true,
+      "detail": "actual=4500000 expected=4500000"
+    },
+    {
+      "name": "创建 6 月回滚保护测试预览",
+      "ok": true,
+      "detail": "status=200 body={\"batch_id\":6,\"source\":\"WECHAT\",\"filename\":\"mutation_rollback.csv\",\"expires_at\":\"2026-12-10T06:27:32.794366Z\",\"summary\":{\"total_rows\":2,\"invalid_rows\":0,\"duplicate_rows_hint\":0,\"valid_rows\":2,\"expense_cents\":2000,\"income_cents\":0,\"refund_cents\":0,\"transfer_count\":0,\"unconfirmed_count\":0,\"collision_count\":0},\"unmapped_pay_methods\":[],\"rows\":[{\"staging_id\":41,\"row_index\":2,\"tx_type\":\"EXPENSE\",\"amoun"
+    },
+    {
+      "name": "提交回滚保护测试批次",
+      "ok": true,
+      "detail": "status=200 body={\"batch_id\":6,\"status\":\"COMMITTED\",\"imported_rows\":2,\"skipped_rows\":0}"
+    },
+    {
+      "name": "回滚保护批次入库 2 条",
+      "ok": true,
+      "detail": "actual=2 expected=2"
+    },
+    {
+      "name": "批次内流水被修改后撤销返回 409",
+      "ok": true,
+      "detail": "status=409 body={\"code\":\"BATCH_MUTATED\",\"message\":\"BATCH_MUTATED\",\"detail\":{\"expected_rows\":2,\"actual_rows\":2,\"mutated_transaction_ids\":[68]}}"
+    },
+    {
+      "name": "冲突清单包含被修改流水 ID",
+      "ok": true,
+      "detail": "{'expected_rows': 2, 'actual_rows': 2, 'mutated_transaction_ids': [68]}"
+    },
+    {
+      "name": "恢复原值后整批撤销成功",
+      "ok": true,
+      "detail": "status=200 body={\"batch_id\":6,\"status\":\"ROLLED_BACK\",\"deleted_rows\":2}"
+    },
+    {
+      "name": "恢复后撤销删除 2 条",
+      "ok": true,
+      "detail": "actual=2 expected=2"
+    },
+    {
+      "name": "提交删除保护测试批次",
+      "ok": true,
+      "detail": "status=200 body={\"batch_id\":7,\"status\":\"COMMITTED\",\"imported_rows\":2,\"skipped_rows\":0}"
+    },
+    {
+      "name": "删除保护批次入库 2 条",
+      "ok": true,
+      "detail": "actual=2 expected=2"
+    },
+    {
+      "name": "批次内流水被删除后撤销返回 409",
+      "ok": true,
+      "detail": "status=409 body={\"code\":\"BATCH_MUTATED\",\"message\":\"BATCH_MUTATED\",\"detail\":{\"expected_rows\":2,\"actual_rows\":1,\"mutated_transaction_ids\":[44]}}"
+    },
+    {
+      "name": "删除后冲突清单报告实际剩余 1 条",
+      "ok": true,
+      "detail": "actual=1 expected=1"
+    },
+    {
+      "name": "创建校验测试预览",
+      "ok": true,
+      "detail": "status=200 body={\"batch_id\":8,\"source\":\"WECHAT\",\"filename\":\"small_commit.csv\",\"expires_at\":\"2026-12-10T06:27:33.089681Z\",\"summary\":{\"total_rows\":2,\"invalid_rows\":0,\"duplicate_rows_hint\":0,\"valid_rows\":2,\"expense_cents\":8400,\"income_cents\":0,\"refund_cents\":0,\"transfer_count\":0,\"unconfirmed_count\":0,\"collision_count\":0},\"unmapped_pay_methods\":[],\"rows\":[{\"staging_id\":45,\"row_index\":2,\"tx_type\":\"EXPENSE\",\"amount_cen"
+    },
+    {
+      "name": "缺少非重复暂存行返回 422 IMPORT_VALIDATION_FAILED",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"IMPORT_VALIDATION_FAILED\",\"message\":\"导入行服务端校验失败\",\"detail\":[{\"staging_id\":46,\"field\":\"staging_id\",\"code\":\"MISSING\",\"message\":\"非重复暂存行必须提交\"}]}"
+    },
+    {
+      "name": "校验失败时不写入任何流水",
+      "ok": true,
+      "detail": "actual=0 expected=0"
+    },
+    {
+      "name": "提交不存在账户返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"IMPORT_VALIDATION_FAILED\",\"message\":\"导入行服务端校验失败\",\"detail\":[{\"staging_id\":45,\"field\":\"account_id\",\"code\":\"NOT_FOUND\",\"message\":\"账户不存在或不属于当前用户\"}]}"
+    },
+    {
+      "name": "提交分类方向不匹配返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"IMPORT_VALIDATION_FAILED\",\"message\":\"导入行服务端校验失败\",\"detail\":[{\"staging_id\":45,\"field\":\"category_id\",\"code\":\"CATEGORY_FLOW_MISMATCH\",\"message\":\"分类方向与流水类型不兼容\"}]}"
+    },
+    {
+      "name": "重复提交同一暂存行返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"IMPORT_VALIDATION_FAILED\",\"message\":\"导入行服务端校验失败\",\"detail\":[{\"staging_id\":45,\"field\":\"staging_id\",\"code\":\"DUPLICATE\",\"message\":\"同一暂存行重复提交\"}]}"
+    },
+    {
+      "name": "转账双边账户相同返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"IMPORT_VALIDATION_FAILED\",\"message\":\"导入行服务端校验失败\",\"detail\":[{\"staging_id\":45,\"field\":\"to_account_id\",\"code\":\"FORBIDDEN\",\"message\":\"非转账流水不能指定转入账户\"},{\"staging_id\":46,\"field\":\"to_account_id\",\"code\":\"FORBIDDEN\",\"message\":\"非转账流水不能指定转入账户\"}]}"
+    },
+    {
+      "name": "修正后同一批次可正常入库",
+      "ok": true,
+      "detail": "status=200 body={\"batch_id\":8,\"status\":\"COMMITTED\",\"imported_rows\":2,\"skipped_rows\":0}"
+    },
+    {
+      "name": "修正后入库 2 条",
+      "ok": true,
+      "detail": "actual=2 expected=2"
+    },
+    {
+      "name": "创建放弃预览批次",
+      "ok": true,
+      "detail": "status=200 body={\"batch_id\":9,\"source\":\"WECHAT\",\"filename\":\"small_commit.csv\",\"expires_at\":\"2026-12-10T06:27:33.233769Z\",\"summary\":{\"total_rows\":2,\"invalid_rows\":0,\"duplicate_rows_hint\":0,\"valid_rows\":2,\"expense_cents\":8400,\"income_cents\":0,\"refund_cents\":0,\"transfer_count\":0,\"unconfirmed_count\":0,\"collision_count\":0},\"unmapped_pay_methods\":[],\"rows\":[{\"staging_id\":47,\"row_index\":2,\"tx_type\":\"EXPENSE\",\"amount_cen"
+    },
+    {
+      "name": "放弃预览返回 204",
+      "ok": true,
+      "detail": "status=204 body="
+    },
+    {
+      "name": "放弃后提交返回 404",
+      "ok": true,
+      "detail": "status=404 body={\"code\":\"NOT_FOUND\",\"message\":\"资源不存在\",\"detail\":{\"resource\":\"import_batch\",\"id\":9}}"
+    },
+    {
+      "name": "过期预览提交返回 410 PREVIEW_EXPIRED",
+      "ok": true,
+      "detail": "status=410 body={\"code\":\"PREVIEW_EXPIRED\",\"message\":\"PREVIEW_EXPIRED\",\"detail\":{\"batch_id\":10,\"expired_at\":\"2026-12-09T06:27:32.284913+00:00\"}}"
+    },
+    {
+      "name": "超过 10 MB 返回 413 FILE_TOO_LARGE",
+      "ok": true,
+      "detail": "status=413 body={\"code\":\"FILE_TOO_LARGE\",\"message\":\"账单文件超过 10 MB 限制\",\"detail\":{\"max_bytes\":10485760}}"
+    },
+    {
+      "name": "超过 10,000 行返回 422 TOO_MANY_ROWS",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"TOO_MANY_ROWS\",\"message\":\"账单行数超过上限\",\"detail\":{\"max_rows\":10000}}"
+    },
+    {
+      "name": "超过 300,000 单元格返回 422 TOO_MANY_CELLS",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"TOO_MANY_CELLS\",\"message\":\"账单单元格数量超过上限\",\"detail\":{\"max_cells\":300000}}"
+    },
+    {
+      "name": "缺少必需列返回 400 MISSING_REQUIRED_COLUMNS",
+      "ok": true,
+      "detail": "status=400 body={\"code\":\"MISSING_REQUIRED_COLUMNS\",\"message\":\"账单缺少必需列或未找到表头\",\"detail\":{\"missing_columns\":[\"交易对方\"]}}"
+    },
+    {
+      "name": "金额超过两位小数返回 400 INVALID_AMOUNT_PRECISION",
+      "ok": true,
+      "detail": "status=400 body={\"code\":\"INVALID_AMOUNT_PRECISION\",\"message\":\"账单金额无法解析或超过两位小数\",\"detail\":{\"row_index\":2,\"raw_value\":\"19.999\"}}"
+    },
+    {
+      "name": "微信不支持 .xls 格式返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"微信账单仅支持 XLSX 或 CSV\",\"detail\":null}"
+    },
+    {
+      "name": "支付宝不支持 .xlsx 格式返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"支付宝账单仅支持 CSV\",\"detail\":null}"
+    },
+    {
+      "name": "非法来源返回 422",
+      "ok": true,
+      "detail": "status=422 body={\"code\":\"VALIDATION_ERROR\",\"message\":\"请求参数校验失败\",\"detail\":[{\"field\":\"source\",\"message\":\"平台必须为 WECHAT 或 ALIPAY\"}]}"
+    },
+    {
+      "name": "提交不存在批次返回 404",
+      "ok": true,
+      "detail": "status=404 body={\"code\":\"NOT_FOUND\",\"message\":\"资源不存在\",\"detail\":{\"resource\":\"import_batch\",\"id\":999999}}"
+    },
+    {
+      "name": "重复提交已入库批次返回 409",
+      "ok": true,
+      "detail": "status=409 body={\"code\":\"BATCH_ALREADY_COMMITTED\",\"message\":\"BATCH_ALREADY_COMMITTED\",\"detail\":{\"batch_id\":8,\"status\":\"COMMITTED\"}}"
+    },
+    {
+      "name": "批次历史只含已提交/已撤销批次",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "批次历史包含已撤销批次",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "创建供 UI 使用的最终微信批次",
+      "ok": true,
+      "detail": "status=200 body={\"batch_id\":11,\"source\":\"WECHAT\",\"filename\":\"final_wechat.csv\",\"expires_at\":\"2026-12-10T06:27:33.785092Z\",\"summary\":{\"total_rows\":2,\"invalid_rows\":0,\"duplicate_rows_hint\":0,\"valid_rows\":2,\"expense_cents\":5490,\"income_cents\":0,\"refund_cents\":0,\"transfer_count\":0,\"unconfirmed_count\":0,\"collision_count\":0},\"unmapped_pay_methods\":[],\"rows\":[{\"staging_id\":51,\"row_index\":2,\"tx_type\":\"EXPENSE\",\"amount_ce"
+    },
+    {
+      "name": "供 UI 使用的批次入库成功",
+      "ok": true,
+      "detail": "status=200 body={\"batch_id\":11,\"status\":\"COMMITTED\",\"imported_rows\":2,\"skipped_rows\":0}"
+    },
+    {
+      "name": "供 UI 使用的批次入库 2 条",
+      "ok": true,
+      "detail": "actual=2 expected=2"
+    },
+    {
+      "name": "最终导入后: 账户余额恒等式 招商银行储蓄卡",
+      "ok": true,
+      "detail": "actual=21986140 expected=21986140"
+    },
+    {
+      "name": "最终导入后: 账户余额恒等式 支付宝余额",
+      "ok": true,
+      "detail": "actual=213445 expected=213445"
+    },
+    {
+      "name": "最终导入后: 账户余额恒等式 微信零钱",
+      "ok": true,
+      "detail": "actual=335820 expected=335820"
+    },
+    {
+      "name": "最终导入后: 账户余额恒等式 现金钱包",
+      "ok": true,
+      "detail": "actual=51200 expected=51200"
+    },
+    {
+      "name": "最终导入后: 账户余额恒等式 招商银行信用卡",
+      "ok": true,
+      "detail": "actual=-402000 expected=-402000"
+    },
+    {
+      "name": "最终导入后: 账户余额恒等式 交通银行储蓄卡",
+      "ok": true,
+      "detail": "actual=4500000 expected=4500000"
+    },
+    {
+      "name": "第二用户登录成功",
+      "ok": true,
+      "detail": "status=200 body={\"access_token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwiaWF0IjoxNzk2Nzk3NjU1LCJleHAiOjE3OTkzODk2NTUsImlzcyI6ImJvb2trZWVwaW5nIn0.Hs0TjXiOWwd5bJxcqKkyfgA5fX49eOzAbIW4mkF4yWI\",\"token_type\":\"bearer\",\"expires_in\":2592000,\"expires_at\":\"2027-01-08T14:27:35.984664+08:00\",\"user\":{\"id\":2,\"username\":\"qa_other\"}}"
+    },
+    {
+      "name": "第二用户账户列表为空",
+      "ok": true,
+      "detail": "actual=[] expected=[]"
+    },
+    {
+      "name": "第二用户流水列表为空",
+      "ok": true,
+      "detail": "actual=0 expected=0"
+    },
+    {
+      "name": "第二用户统计为空",
+      "ok": true,
+      "detail": "actual=0 expected=0"
+    },
+    {
+      "name": "第二用户批历史为空",
+      "ok": true,
+      "detail": "actual=[] expected=[]"
+    },
+    {
+      "name": "跨用户编辑流水返回 404",
+      "ok": true,
+      "detail": "status=404 body={\"code\":\"NOT_FOUND\",\"message\":\"资源不存在\",\"detail\":{\"resource\":\"transaction\",\"id\":21}}"
+    },
+    {
+      "name": "跨用户删除流水返回 404",
+      "ok": true,
+      "detail": "status=404 body={\"code\":\"NOT_FOUND\",\"message\":\"资源不存在\",\"detail\":{\"resource\":\"transaction\",\"id\":21}}"
+    },
+    {
+      "name": "跨用户引用账户记账返回 404",
+      "ok": true,
+      "detail": "status=404 body={\"code\":\"NOT_FOUND\",\"message\":\"资源不存在\",\"detail\":{\"resource\":\"account\",\"id\":3}}"
+    },
+    {
+      "name": "跨用户设置分类预算返回 404",
+      "ok": true,
+      "detail": "status=404 body={\"code\":\"NOT_FOUND\",\"message\":\"资源不存在\",\"detail\":{\"resource\":\"category\",\"id\":1}}"
+    },
+    {
+      "name": "跨用户编辑账户返回 404",
+      "ok": true,
+      "detail": "status=404 body={\"code\":\"NOT_FOUND\",\"message\":\"资源不存在\",\"detail\":{\"resource\":\"account\",\"id\":2}}"
+    },
+    {
+      "name": "跨用户编辑分类返回 404",
+      "ok": true,
+      "detail": "status=404 body={\"code\":\"NOT_FOUND\",\"message\":\"资源不存在\",\"detail\":{\"resource\":\"category\",\"id\":1}}"
+    }
+  ],
+  "base_url": "http://127.0.0.1:18001/api/v1",
+  "finished_at": "2026-12-09T06:27:36.062148+00:00"
+}

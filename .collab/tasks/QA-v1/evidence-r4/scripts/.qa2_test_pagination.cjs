@@ -1,0 +1,28 @@
+const { chromium } = require('playwright-core');
+(async () => {
+  const browser = await chromium.launch({ executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', headless: true });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'zh-CN', timezoneId: 'Asia/Shanghai' });
+  const page = await ctx.newPage();
+  const errors=[]; page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:8720/login', { waitUntil: 'networkidle' });
+  await page.locator('input[autocomplete="username"]').fill('qa_admin');
+  await page.locator('input[autocomplete="current-password"]').fill('QaPassw0rd!2026');
+  await page.locator('button[type="submit"]').click();
+  await page.waitForURL('**/dashboard');
+  await page.locator('aside nav a', { hasText: '流水明细' }).click();
+  await page.waitForLoadState('networkidle'); await page.waitForTimeout(1000);
+  const pageInfo = async () => (await page.locator('body').innerText()).match(/\d+ \/ \d+/)?.[0] || null;
+  console.log('initial rows', await page.locator('table tbody tr').count(), 'pageInfo', await pageInfo(), 'total text', (await page.locator('body').innerText()).includes('共 93 笔'));
+  await page.getByRole('button', { name: '下一页' }).click();
+  await page.waitForLoadState('networkidle'); await page.waitForTimeout(800);
+  console.log('page2 rows', await page.locator('table tbody tr').count(), 'pageInfo', await pageInfo());
+  await page.locator('select').nth(0).selectOption('REFUND');
+  await page.getByRole('button', { name: '筛选' }).click();
+  await page.waitForLoadState('networkidle'); await page.waitForTimeout(800);
+  const body = (await page.locator('body').innerText()).replace(/\s+/g,' ');
+  console.log('after filter on page2', JSON.stringify({rows:await page.locator('table tbody tr').count(), pageInfo:await pageInfo(), empty:body.includes('当前筛选条件下暂无流水'), body:body.slice(0,300), errors}));
+  await page.getByRole('button', { name: '重置' }).click();
+  await page.waitForLoadState('networkidle'); await page.waitForTimeout(800);
+  console.log('after reset rows', await page.locator('table tbody tr').count(), 'pageInfo', await pageInfo());
+  await browser.close();
+})().catch(e=>{console.error(e);process.exit(1);});

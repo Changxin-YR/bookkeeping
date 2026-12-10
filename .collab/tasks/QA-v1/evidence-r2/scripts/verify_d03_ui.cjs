@@ -1,0 +1,25 @@
+const { chromium } = require('playwright-core');
+(async () => {
+  const browser = await chromium.launch({ executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', headless: true });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'zh-CN', timezoneId: 'Asia/Shanghai' });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.goto('http://127.0.0.1:8720/login', { waitUntil: 'networkidle' });
+  await page.locator('input[autocomplete="username"]').fill('qa_admin');
+  await page.locator('input[autocomplete="current-password"]').fill('QaPassw0rd!2026');
+  await page.locator('button[type="submit"]').click();
+  await page.waitForURL('**/dashboard');
+  const resp = await page.goto('http://127.0.0.1:8720/transactions/1/edit', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(800);
+  const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
+  const amount = await page.locator('input[placeholder="0.00"]').inputValue();
+  const merchant = await page.locator('input[placeholder="商户或对方名称"]').inputValue();
+  const notFound = body.includes('未找到该笔流水');
+  console.log(JSON.stringify({ status: resp.status(), amount, merchant, notFound, errors, url: page.url() }, null, 2));
+  await page.screenshot({ path: '../.qa/report/12-edit-old-tx.png', fullPage: true });
+  await browser.close();
+  const fs = require('fs');
+  fs.writeFileSync('C:/Users/27363/Desktop/bookkeeping/.qa/report/d03_ui.json', JSON.stringify({ status: resp.status(), amount, merchant, notFound, errors, url: page.url() }, null, 2));
+  if (amount !== '10.00' || merchant !== '历史基线' || notFound || errors.length) process.exit(1);
+})().catch(e => { console.error(e); process.exit(1); });

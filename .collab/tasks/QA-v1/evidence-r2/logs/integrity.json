@@ -1,0 +1,342 @@
+{
+  "total": 67,
+  "passed": 67,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "余额恒等式 招商银行储蓄卡",
+      "ok": true,
+      "detail": "22032936 vs 22032936"
+    },
+    {
+      "name": "余额恒等式 支付宝余额",
+      "ok": true,
+      "detail": "213545 vs 213545"
+    },
+    {
+      "name": "余额恒等式 微信零钱",
+      "ok": true,
+      "detail": "338370 vs 338370"
+    },
+    {
+      "name": "余额恒等式 现金钱包",
+      "ok": true,
+      "detail": "51100 vs 51100"
+    },
+    {
+      "name": "余额恒等式 招商银行信用卡",
+      "ok": true,
+      "detail": "-402000 vs -402000"
+    },
+    {
+      "name": "余额恒等式 交通银行储蓄卡",
+      "ok": true,
+      "detail": "4500000 vs 4500000"
+    },
+    {
+      "name": "总资产=账户余额之和",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "启用资产=启用账户余额之和",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "2026-08 三数相等(净支出)",
+      "ok": true,
+      "detail": "1000 1000 1000"
+    },
+    {
+      "name": "2026-08 收入一致",
+      "ok": true,
+      "detail": "0 0"
+    },
+    {
+      "name": "2026-08 结余公式",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "2026-08 无 NaN",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "2026-09 三数相等(净支出)",
+      "ok": true,
+      "detail": "497370 497370 497370"
+    },
+    {
+      "name": "2026-09 收入一致",
+      "ok": true,
+      "detail": "2500000 2500000"
+    },
+    {
+      "name": "2026-09 结余公式",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "2026-09 无 NaN",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "2026-10 三数相等(净支出)",
+      "ok": true,
+      "detail": "122300 122300 122300"
+    },
+    {
+      "name": "2026-10 收入一致",
+      "ok": true,
+      "detail": "2500000 2500000"
+    },
+    {
+      "name": "2026-10 结余公式",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "2026-10 无 NaN",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "2026-11 三数相等(净支出)",
+      "ok": true,
+      "detail": "679850 679850 679850"
+    },
+    {
+      "name": "2026-11 收入一致",
+      "ok": true,
+      "detail": "2625000 2625000"
+    },
+    {
+      "name": "2026-11 结余公式",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "2026-11 无 NaN",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "2026-12 三数相等(净支出)",
+      "ok": true,
+      "detail": "664404 664404 664404"
+    },
+    {
+      "name": "2026-12 收入一致",
+      "ok": true,
+      "detail": "3400000 3400000"
+    },
+    {
+      "name": "2026-12 结余公式",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "2026-12 无 NaN",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "2027-01 三数相等(净支出)",
+      "ok": true,
+      "detail": "0 0 0"
+    },
+    {
+      "name": "2027-01 收入一致",
+      "ok": true,
+      "detail": "0 0"
+    },
+    {
+      "name": "2027-01 结余公式",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "2027-01 无 NaN",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "2027-03 三数相等(净支出)",
+      "ok": true,
+      "detail": "0 0 0"
+    },
+    {
+      "name": "2027-03 收入一致",
+      "ok": true,
+      "detail": "0 0"
+    },
+    {
+      "name": "2027-03 结余公式",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "2027-03 无 NaN",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "预算总消耗==月度净支出",
+      "ok": true,
+      "detail": "664404 vs 664404"
+    },
+    {
+      "name": "预算分类消耗一致 餐饮美食",
+      "ok": true,
+      "detail": "31894 vs 31894"
+    },
+    {
+      "name": "预算状态计算 餐饮美食",
+      "ok": true,
+      "detail": "OVER vs OVER spent=31894 budget=20000"
+    },
+    {
+      "name": "预算分类消耗一致 交通出行",
+      "ok": true,
+      "detail": "4230 vs 4230"
+    },
+    {
+      "name": "预算状态计算 交通出行",
+      "ok": true,
+      "detail": "WARNING vs WARNING spent=4230 budget=5000"
+    },
+    {
+      "name": "预算分类消耗一致 购物消费",
+      "ok": true,
+      "detail": "58190 vs 58190"
+    },
+    {
+      "name": "预算状态计算 购物消费",
+      "ok": true,
+      "detail": "OVER vs OVER spent=58190 budget=50000"
+    },
+    {
+      "name": "预算分类消耗一致 居家生活",
+      "ok": true,
+      "detail": "552860 vs 552860"
+    },
+    {
+      "name": "预算状态计算 居家生活",
+      "ok": true,
+      "detail": "WARNING vs WARNING spent=552860 budget=600000"
+    },
+    {
+      "name": "预算分类消耗一致 医疗健康",
+      "ok": true,
+      "detail": "18640 vs 18640"
+    },
+    {
+      "name": "预算状态计算 医疗健康",
+      "ok": true,
+      "detail": "WARNING vs WARNING spent=18640 budget=20000"
+    },
+    {
+      "name": "预算分类消耗一致 娱乐休闲",
+      "ok": true,
+      "detail": "-12000 vs -12000"
+    },
+    {
+      "name": "预算状态计算 娱乐休闲",
+      "ok": true,
+      "detail": "NORMAL vs NORMAL spent=-12000 budget=50000"
+    },
+    {
+      "name": "预算分类消耗一致 人情往来",
+      "ok": true,
+      "detail": "6600 vs 6600"
+    },
+    {
+      "name": "预算分类消耗一致 教育学习",
+      "ok": true,
+      "detail": "3990 vs 3990"
+    },
+    {
+      "name": "预算状态计算 教育学习",
+      "ok": true,
+      "detail": "NORMAL vs NORMAL spent=3990 budget=5000"
+    },
+    {
+      "name": "预算分类消耗一致 其他支出",
+      "ok": true,
+      "detail": "0 vs 0"
+    },
+    {
+      "name": "无 PREVIEW 批次残留",
+      "ok": true,
+      "detail": "['ROLLED_BACK', 'ROLLED_BACK', 'COMMITTED', 'COMMITTED', 'ROLLED_BACK', 'COMMITTED', 'ROLLED_BACK', 'COMMITTED', 'COMMITTED', 'ROLLED_BACK']"
+    },
+    {
+      "name": "批次17 撤销后无流水",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "批次12 撤销后无流水",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "批次11 流水数==入库数",
+      "ok": true,
+      "detail": "2 vs 2"
+    },
+    {
+      "name": "批次8 流水数==入库数",
+      "ok": true,
+      "detail": "2 vs 2"
+    },
+    {
+      "name": "批次6 撤销后无流水",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "批次5 流水数==入库数",
+      "ok": true,
+      "detail": "0 vs 0"
+    },
+    {
+      "name": "批次4 撤销后无流水",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "批次3 流水数==入库数",
+      "ok": true,
+      "detail": "2 vs 2"
+    },
+    {
+      "name": "批次2 流水数==入库数",
+      "ok": true,
+      "detail": "0 vs 0"
+    },
+    {
+      "name": "批次1 撤销后无流水",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "流水形状不变量",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "金额均为正整数分",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "导入外部单号无重复",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

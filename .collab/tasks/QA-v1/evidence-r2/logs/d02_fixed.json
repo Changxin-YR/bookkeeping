@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "name": "前置：医疗健康已停用、子分类医疗启用",
+      "ok": true,
+      "detail": "True False"
+    },
+    {
+      "name": "预览 arch_fixed.csv 成功",
+      "ok": true,
+      "detail": "{\"batch_id\":17,\"source\":\"WECHAT\",\"filename\":\"arch_fixed.csv\",\"expires_at\":\"2026-12-10T06:30:27.216905Z\",\"summary\":{\"total_rows\":1,\"invalid_rows\":0,\"duplicate_rows_hint\":0,\"valid_rows\":1,\"expense_cents"
+    },
+    {
+      "name": "D-02：预览不再建议归档父分类的子分类",
+      "ok": true,
+      "detail": "{'staging_id': 65, 'row_index': 2, 'tx_type': 'EXPENSE', 'amount_cents': 2500, 'occurred_at': '2026-12-09T17:00:00+08:00', 'merchant': '益丰大药房', 'item_desc': '感冒药', 'raw_tx_kind': '医疗健康', 'raw_pay_method': '微信零钱', 'suggested_account_id': 3, 'suggested_to_account_id': None, 'suggested_category_id': None, 'match_source': 'UNCONFIRMED', 'is_duplicate': False, 'is_hash_id': False, 'id_collision': False"
+    },
+    {
+      "name": "D-02：归档父分类行标记 UNCONFIRMED",
+      "ok": true,
+      "detail": "UNCONFIRMED"
+    },
+    {
+      "name": "D-02：手动选择有效分类后可正常入库",
+      "ok": true,
+      "detail": "{\"batch_id\":17,\"status\":\"COMMITTED\",\"imported_rows\":1,\"skipped_rows\":0}"
+    },
+    {
+      "name": "D-02：测试批次可撤销清理",
+      "ok": true,
+      "detail": "{\"batch_id\":17,\"status\":\"ROLLED_BACK\",\"deleted_rows\":1}"
+    },
+    {
+      "name": "预览 normal_fixed.csv 成功",
+      "ok": true,
+      "detail": "{\"batch_id\":18,\"source\":\"WECHAT\",\"filename\":\"normal_fixed.csv\",\"expires_at\":\"2026-12-10T06:30:27.272522Z\",\"summary\":{\"total_rows\":1,\"invalid_rows\":0,\"duplicate_rows_hint\":0,\"valid_rows\":1,\"expense_cen"
+    },
+    {
+      "name": "修复未破坏关键词归类（美团->外卖）",
+      "ok": true,
+      "detail": "{'staging_id': 66, 'row_index': 2, 'tx_type': 'EXPENSE', 'amount_cents': 2800, 'occurred_at': '2026-12-09T17:10:00+08:00', 'merchant': '美团外卖', 'item_desc': '午餐', 'raw_tx_kind': '商户消费', 'raw_pay_method': '微信零钱', 'suggested_account_id': 3, 'suggested_to_account_id': None, 'suggested_category_id': 5, 'match_source': 'KEYWORD_RULE', 'is_duplicate': False, 'is_hash_id': False, 'id_collision': False, 'p"
+    }
+  ],
+  "passed": 8,
+  "total": 8
+}

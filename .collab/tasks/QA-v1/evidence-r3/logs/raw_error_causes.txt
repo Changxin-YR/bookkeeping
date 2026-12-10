@@ -1,0 +1,10 @@
+psycopg.OperationalError: sending query and params failed: number of parameters must be between 0 and 65535
+sqlalchemy.exc.OperationalError: (psycopg.OperationalError) sending query and params failed: number of parameters must be between 0 and 65535
+psycopg.errors.StringDataRightTruncation: value too long for type character varying(128)
+sqlalchemy.exc.DataError: (psycopg.errors.StringDataRightTruncation) value too long for type character varying(128)
+psycopg.errors.StringDataRightTruncation: value too long for type character varying(255)
+sqlalchemy.exc.DataError: (psycopg.errors.StringDataRightTruncation) value too long for type character varying(255)
+psycopg.errors.StringDataRightTruncation: value too long for type character varying(64)
+sqlalchemy.exc.DataError: (psycopg.errors.StringDataRightTruncation) value too long for type character varying(64)
+psycopg.errors.StringDataRightTruncation: value too long for type character varying(160)
+sqlalchemy.exc.DataError: (psycopg.errors.StringDataRightTruncation) value too long for type character varying(160)

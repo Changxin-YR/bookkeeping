@@ -38,6 +38,8 @@ services:
     build:
       context: ../frontend
       dockerfile: Dockerfile
+      args:
+        VITE_BASE_PATH: ${WEB_BASE_PATH:-/}
     container_name: bk-web
     restart: unless-stopped
     depends_on:

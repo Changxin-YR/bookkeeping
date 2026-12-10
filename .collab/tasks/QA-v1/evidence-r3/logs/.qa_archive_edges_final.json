@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "name": "A1 归档账户：预览仍回填已归档账户",
+      "ok": true,
+      "detail": "{'staging_id': 10071, 'row_index': 2, 'tx_type': 'EXPENSE', 'amount_cents': 880, 'occurred_at': '2026-12-09T19:10:00+08:00', 'merchant': '归档账户测试商户', 'item_desc': '商品', 'raw_tx_kind': '商户消费', 'raw_pay_method': '微信零钱', 'suggested_account_id': 3, 'suggested_to_account_id': None, 'suggested_category_id': 18, 'match_source': 'PLATFORM_MAP', 'is_duplicate': False, 'is_hash_id': False, 'id_collision': False, 'parent_external_tx_id': None}"
+    },
+    {
+      "name": "A2 归档账户：提交返回 422 ARCHIVED",
+      "ok": true,
+      "detail": "{\"code\":\"IMPORT_VALIDATION_FAILED\",\"message\":\"导入行服务端校验失败\",\"detail\":[{\"staging_id\":10071,\"field\":\"account_id\",\"code\":\"ARCHIVED\",\"message\":\"不能引用已停用账户\"}]}"
+    },
+    {
+      "name": "B1 归档分类：退款回溯仍建议归档分类",
+      "ok": true,
+      "detail": "{'staging_id': 10072, 'row_index': 2, 'tx_type': 'REFUND', 'amount_cents': 500, 'occurred_at': '2026-12-09T19:20:00+08:00', 'merchant': '老乡鸡', 'item_desc': '退款-午餐', 'raw_tx_kind': '商户消费退款', 'raw_pay_method': '微信零钱', 'suggested_account_id': 3, 'suggested_to_account_id': None, 'suggested_category_id': 3, 'match_source': 'REFUND_TRACE', 'is_duplicate': False, 'is_hash_id': False, 'id_collision': False, 'parent_external_tx_id': 'PAY:FINAL001'}"
+    },
+    {
+      "name": "B2 归档分类：提交返回 422 ARCHIVED",
+      "ok": true,
+      "detail": "{\"code\":\"IMPORT_VALIDATION_FAILED\",\"message\":\"导入行服务端校验失败\",\"detail\":[{\"staging_id\":10072,\"field\":\"category_id\",\"code\":\"ARCHIVED\",\"message\":\"不能引用已停用分类\"}]}"
+    }
+  ],
+  "passed": 4,
+  "total": 4
+}

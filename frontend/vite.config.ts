@@ -4,6 +4,9 @@ import vue from "@vitejs/plugin-vue";
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  // 部署前缀：默认根路径；子目录部署（如 https://example.com/bookkeeping/）时由
+  // VITE_BASE_PATH 注入，Dockerfile 通过同名 build arg 透传。
+  base: process.env.VITE_BASE_PATH || "/",
   plugins: [vue(), tailwindcss()],
   resolve: {
     alias: {
