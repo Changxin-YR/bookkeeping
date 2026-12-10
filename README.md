@@ -23,6 +23,13 @@
    ```
 4. 在宿主机 Caddy 或 Nginx 上将你的 HTTPS 域名反代到 `http://127.0.0.1:8080`（默认 `WEB_HTTP_PORT`）。
 
+> **子目录部署**：如需把站点挂在 `https://<域名>/bookkeeping/` 下，在 `deploy/.env` 设置
+> `WEB_BASE_PATH=/bookkeeping/`，宿主机 Nginx 把 `/bookkeeping/` 前缀剥掉后反代到
+> `http://127.0.0.1:<WEB_HTTP_PORT>/`，并把 `/api/` 反代到同一端口即可（示例见
+> `deploy/host-nginx.example.conf`）。前端构建会把 `base` 注入为同一路径，刷新任意深链接都不会 404。
+>
+> 当前线上实例：<https://23331.cloud/bookkeeping/>（CentOS 7 + Docker Compose + 宿主机 Nginx TLS）。
+
 ---
 
 ## 2. 每日定时备份与恢复冒烟验证

@@ -1,6 +1,8 @@
 services:
   postgres:
-    image: postgres:16-alpine
+    # Debian 变体：musl 版（postgres:16-alpine）在旧内核（如 CentOS 7 / 3.10）上
+    # 会被 Docker 默认 seccomp 拦截并报 "could not write to file postmaster.pid"。
+    image: postgres:16
     container_name: bk-postgres
     restart: unless-stopped
     environment:
