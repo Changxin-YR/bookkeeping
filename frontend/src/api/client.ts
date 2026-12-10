@@ -45,9 +45,18 @@ export function validateServerUrl(
     : "生产环境仅允许 https:// 服务器地址";
 }
 
+/**
+ * 构建期写入的默认服务器地址（如安卓安装包内置 https://23331.cloud）。
+ * 用户未在「配置服务器地址」里填入时生效；网页部署不设置该变量，仍是同源请求。
+ */
+export function getDefaultServerUrl(): string {
+  return normalizeServerUrl(import.meta.env.VITE_DEFAULT_SERVER_URL ?? "");
+}
+
 export function getApiBaseUrl(): string {
   const configured = normalizeServerUrl(storage.get(STORAGE_KEYS.SERVER_URL) ?? "");
-  return configured ? `${configured}/api/v1` : "/api/v1";
+  const base = configured || getDefaultServerUrl();
+  return base ? `${base}/api/v1` : "/api/v1";
 }
 
 export interface RequestOptions {
