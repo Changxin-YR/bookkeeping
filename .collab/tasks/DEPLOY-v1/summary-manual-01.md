@@ -14,7 +14,7 @@
 | `/opt/resume`（`/resume/` 简历静态站） | 目录删除 |
 | 旧 nginx 站点配置（`23331.cloud.conf`、`portfolio-*.conf`、`.bak-*`） | 删除并替换为新站点配置 |
 | 遗留进程（uvicorn 8101/8103、celery、dispatcher） | 停止（存在自动拉起，最终已确认无监听） |
-| `mysqld` 系统服务 | 停止并取消开机自启，`/var/lib/mysql` 数据保留未删 |
+| `mysqld` 系统服务 | 停止、取消开机自启并 `mask`；`/var/lib/mysql` 先归档到 `/root/mysql-data-final-*.tar.gz`（48 MB）后删除（原 307 MB） |
 | Docker 镜像 / 构建缓存 | `image prune -af`、`builder prune -af`、`volume prune -f` |
 
 删除前快照保存在服务器 `/root/bookkeeping-migration/20261210-104338/`（旧 nginx 配置、容器/镜像清单、端口清单、certbot 证书清单）。
@@ -73,4 +73,6 @@
 - 已实测两次：一次带 `VERIFY_RESTORE=1` 完成「备份 → 隔离库 `bk_restore_verify` 还原 → 核心表可读 → 自动销毁」全链路，
   一次用 `env -i PATH=/usr/bin:/bin` 模拟 cron 最小环境，均成功（dump 约 9.7 KB）。
 - 证书续期为原有 `adp-certbot-renew.timer`，未改动；`/var/lib/adp-acme` webroot 保留在 80 端口 ACME location 中。
+- 备份日志已加 `/etc/logrotate.d/bk-backup`（weekly / rotate 8 / compress / 0600），已强制轮转验证一次。
+- 旧 MySQL 数据目录已删除，归档 `/root/mysql-data-final-20261210-110904.tar.gz`（48 MB）保留，确认无用后可一并删除。
 - Android APK 未重新打包；`VITE_BASE_PATH` 默认 `/`，不影响 Capacitor 构建。
