@@ -76,6 +76,64 @@ def test_legacy_import_fingerprint_can_still_be_rolled_back(
     assert rolled_back.json()["deleted_rows"] == 2
 
 
+def test_legacy_import_fingerprint_rejects_merchant_and_note_mutations(
+    client, db_session, account_a, category_a_l2, login_headers
+):
+    headers = login_headers("user-a", "password-a")
+    body = (
+        WECHAT_HEADER
+        + "2026-05-10 12:00:00,支出,12.00,支付成功,LEGACY003,旧指纹商户,招商银行储蓄卡(1234),商户消费,午餐\n"
+        + "2026-05-10 18:00:00,支出,8.00,支付成功,LEGACY004,旧指纹商户,招商银行储蓄卡(1234),商户消费,晚餐\n"
+    )
+    preview = _upload(client, headers, "legacy-mutation.csv", body).json()
+    committed = _commit(client, headers, preview, account_a.id, category_a_l2.id, f"legacy-mutation-{uuid4()}")
+    assert committed.status_code == 200, committed.text
+
+    rows = list(
+        db_session.scalars(
+            select(Transaction).where(Transaction.import_batch_id == preview["batch_id"]).order_by(Transaction.id.asc())
+        ).all()
+    )
+    assert len(rows) == 2
+    for row in rows:
+        row.import_fingerprint = legacy_hash_row(
+            row.tx_type,
+            row.amount_cents,
+            row.account_id,
+            row.to_account_id,
+            row.category_id,
+            row.occurred_at,
+        )
+    db_session.commit()
+
+    merchant_edit = client.put(
+        f"/api/v1/transactions/{rows[0].id}",
+        headers=headers,
+        json={"merchant": "升级后修改的商户"},
+    )
+    assert merchant_edit.status_code == 200, merchant_edit.text
+    note_edit = client.put(
+        f"/api/v1/transactions/{rows[1].id}",
+        headers=headers,
+        json={"note": "升级后补充的备注"},
+    )
+    assert note_edit.status_code == 200, note_edit.text
+
+    rolled_back = client.post(f"/api/v1/imports/{preview['batch_id']}/rollback", headers=headers)
+    assert rolled_back.status_code == 409, rolled_back.text
+    payload = rolled_back.json()
+    assert payload["code"] == "BATCH_MUTATED"
+    assert set(payload["detail"]["mutated_transaction_ids"]) == {rows[0].id, rows[1].id}
+
+    db_session.expire_all()
+    remaining = list(
+        db_session.scalars(
+            select(Transaction).where(Transaction.import_batch_id == preview["batch_id"])
+        ).all()
+    )
+    assert {row.id for row in remaining} == {rows[0].id, rows[1].id}
+
+
 def test_equal_refund_collisions_are_disambiguated_by_timestamp(
     client, db_session, account_a, category_a_l2, login_headers
 ):

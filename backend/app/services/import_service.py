@@ -479,6 +479,15 @@ def commit_import(db: Session, current_user: User, batch_id: int, data: ImportCo
 def _mutated_ids(db: Session, batch: ImportBatch, rows: list[Transaction]) -> list[int]:
     mutated: set[int] = set()
     current_staging_ids: set[int] = set()
+    staging_by_id = {
+        staging.id: staging
+        for staging in db.scalars(
+            select(ImportStagingRow).where(
+                ImportStagingRow.user_id == batch.user_id,
+                ImportStagingRow.batch_id == batch.id,
+            )
+        ).all()
+    }
     for row in rows:
         if row.import_staging_id is not None:
             current_staging_ids.add(row.import_staging_id)
@@ -493,6 +502,8 @@ def _mutated_ids(db: Session, batch: ImportBatch, rows: list[Transaction]) -> li
             row.note,
             row.refund_of_transaction_id,
         )
+        if row.import_fingerprint == fingerprint:
+            continue
         legacy_fingerprint = legacy_hash_row(
             row.tx_type,
             row.amount_cents,
@@ -501,7 +512,11 @@ def _mutated_ids(db: Session, batch: ImportBatch, rows: list[Transaction]) -> li
             row.category_id,
             row.occurred_at,
         )
-        if row.import_fingerprint not in {fingerprint, legacy_fingerprint}:
+        if row.import_fingerprint != legacy_fingerprint:
+            mutated.add(row.id)
+            continue
+        staging = staging_by_id.get(row.import_staging_id)
+        if staging is None or row.merchant != staging.merchant or row.note != staging.item_desc:
             mutated.add(row.id)
     if len(rows) != batch.imported_rows:
         expected_staging_ids = set(db.scalars(select(ImportStagingRow.id).where(ImportStagingRow.user_id == batch.user_id, ImportStagingRow.batch_id == batch.id)).all())
