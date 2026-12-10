@@ -41,6 +41,9 @@
    **决策**：改用 `postgres:16`（Debian），不关闭数据库容器的 seccomp。已在 `deploy/docker-compose.yml` 注释说明。
 2. **Docker 未开机自启**：`systemctl is-enabled docker` 为 `disabled`，已改为 `enabled`，避免重启后容器不再拉起。
 3. **www 与主域 443 冲突**：新增 www 301 块后与主 server 的 `server_name` 重叠，已将主 443 块收敛为 `23331.cloud`，冲突警告消除。
+4. **`deploy/*.sh` 在服务器上带 CRLF**：`git archive` 导出时受 `core.autocrlf=true` 影响，把 LF 的 blob 转成了 CRLF，执行报
+   `/usr/bin/env: bash\r: No such file or directory`。已新增 `.gitattributes`（`*.sh text eol=lf`）并用
+   `git -c core.autocrlf=false archive` 重新导出、重新解包，脚本恢复 LF。
 
 ## 4. 验证结果
 
@@ -63,8 +66,11 @@
 - 已通过 CLI 创建 `admin` 并灌入默认两级分类与关键词规则。
 - 初始密码通过对话交付，未写入仓库、日志或本文档；建议首次登录后在「账户管理」内自行修改。
 
-## 6. 未做 / 待确认
+## 6. 备份与待确认
 
-- **未配置每日备份 cron**（`deploy/backup.sh` 已随仓库部署，按 README 第 2 节添加 crontab 即可）。
+- **每日备份已配置**：root crontab `0 3 * * * /opt/bookkeeping/deploy/backup.sh >> /var/log/bk-backup.log 2>&1`，
+  目录 `/var/backups/bookkeeping`（0700），单文件 0600，保留 30 天，每次附带清理过期 idempotency key / preview 批次。
+- 已实测两次：一次带 `VERIFY_RESTORE=1` 完成「备份 → 隔离库 `bk_restore_verify` 还原 → 核心表可读 → 自动销毁」全链路，
+  一次用 `env -i PATH=/usr/bin:/bin` 模拟 cron 最小环境，均成功（dump 约 9.7 KB）。
 - 证书续期为原有 `adp-certbot-renew.timer`，未改动；`/var/lib/adp-acme` webroot 保留在 80 端口 ACME location 中。
 - Android APK 未重新打包；`VITE_BASE_PATH` 默认 `/`，不影响 Capacitor 构建。
